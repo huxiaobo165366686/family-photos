@@ -98,16 +98,10 @@
       </div>
       <label for="title">标题</label>
       <input type="text" id="title" placeholder="2026 除夕夜留念" />
-      <div class="row">
-        <div>
-          <label for="place">地点（选填）</label>
-          <input type="text" id="place" placeholder="泸州市 ..." />
-        </div>
-        <div>
-          <label for="note">一句话（选填）</label>
-          <input type="text" id="note" placeholder="岁岁常欢愉，年年皆胜意" />
-        </div>
-      </div>
+      <label for="place">地点（选填）</label>
+      <input type="text" id="place" placeholder="泸州市 ..." />
+      <label for="note">备注说明（选填）</label>
+      <textarea id="note" placeholder="写下这一年的故事、心情或值得纪念的事，可以换行。例如：岁岁常欢愉，年年皆胜意"></textarea>
     </section>
 
     <!-- 照片 -->
@@ -115,7 +109,7 @@
       <h2><em>3</em> 选择照片</h2>
       <div class="drop" id="drop">
         <div>把照片拖到这里，或 <strong>点击选择</strong></div>
-        <div style="font-size:12px;margin-top:6px">支持 JPG / PNG / HEIC，可多选</div>
+        <div style="font-size:12px;margin-top:6px">可一次选多张，一年不限张数；支持 JPG / PNG / HEIC</div>
       </div>
       <input type="file" id="file" accept="image/*" multiple hidden />
       <div class="thumbs" id="thumbs"></div>
