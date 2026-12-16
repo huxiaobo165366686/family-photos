@@ -1,1 +1,11 @@
-LyogPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgIOermeeCuemFjee9riDigJTigJQg5LiK5Lyg5YiwIEdpdEh1YiDlkI7vvIzlj6rpnIDmlLnov5nph4zkuKTlpIQKICAgPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ICovCndpbmRvdy5TSVRFX0NPTkZJRyA9IHsKICAvLyBHaXRIdWIg55So5oi35ZCN77yI5oiW57uE57uH5ZCN77yJCiAgb3duZXI6ICJodXhpYW9ibzE2NTM2NjY4NiIsCiAgLy8g5LuT5bqT5ZCN77yM5L6L5aaCIGZhbWlseS1waG90b3MKICByZXBvOiAiZmFtaWx5LXBob3RvcyIsCiAgLy8g5YiG5pSvCiAgYnJhbmNoOiAibWFpbiIKfTsK
+/* ============================================================
+   站点配置 —— 上传到 GitHub 后，只需改这里两处
+   ============================================================ */
+window.SITE_CONFIG = {
+  // GitHub 用户名（或组织名）
+  owner: "huxiaobo165366686",
+  // 仓库名，例如 family-photos
+  repo: "family-photos",
+  // 分支
+  branch: "main"
+};

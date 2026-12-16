@@ -1,1 +1,78 @@
-IyDmiJHku6zlrrbnmoTlubQgwrcg5YWo5a6256aP55u45YaMCgrmiYjlsI/ms6Igwrcg6LCi5Zub54eVIMK3IOaJiOaEiOS4gOWutueahOW5tOW6puWFqOWutuemj+e9keerme+8jOWfuuS6jiBHaXRIdWIgUGFnZXPvvIznuq/pnZnmgIHjgIHlhY3mnI3liqHlmajjgIIKCiMjIOebruW9lee7k+aehAoKYGBgCmZhbWlseS1waG90b3MvCuKUnOKUgOKUgCBpbmRleC5odG1sICAgICAgICAgIOebuOWGjOS4u+mhte+8iOaXtumXtOe6vyArIOeBr+euse+8iQrilJzilIDilIAgdXBsb2FkLmh0bWwgICAgICAgICDkuIrkvKDpobXvvIjovpPlhaXjgIzkuIrkvKDlr4bpkqXjgI3lkI7lj6/mlrDlop7lubTku73vvIkK4pSc4pSA4pSAIGNzcy9zdHlsZS5jc3MK4pSc4pSA4pSAIGpzLwrilIIgICDilJzilIDilIAgY29uZmlnLmpzICAgICAgIOKGkCDpnIDopoHloavlhpkgR2l0SHViIOeUqOaIt+WQjSAvIOS7k+W6k+WQjQrilIIgICDilJzilIDilIAgYXBwLmpzICAgICAgICAgIOebuOWGjOa4suafkwrilIIgICDilJTilIDilIAgdXBsb2FkLmpzICAgICAgIOS4iuS8oOmAu+i+kQrilJzilIDilIAgZGF0YS9hbGJ1bXMuanNvbiAgICDnm7jlhozmuIXljZXvvIjmr4/lubTkuIDmnaHvvIzkuIrkvKDml7boh6rliqjmm7TmlrDvvIkK4pSc4pSA4pSAIHBob3Rvcy8yMDExLyDigKYgICAgICDmjInlubTku73lrZjmlL7nmoTnhafniYcK4pSU4pSA4pSAIFJFQURNRS5tZApgYGAKCueOsOacieeFp+eJh+W5tOS7ve+8mjIwMTHjgIEyMDEz44CBMjAxOOOAgTIwMTnjgIEyMDIw44CBMjAyMeOAgTIwMjLjgIEyMDIz44CBMjAyNOOAgTIwMjXjgIIKCiMjIOS4gOOAgemmluasoeS4iue6v++8iDMg5q2l77yJCgojIyMgMS4g5paw5bu65LuT5bqTCuWcqCBHaXRIdWIg5LiK5paw5bu65LiA5LiqICoqUHVibGljKiog5LuT5bqT77yM5ZCN5a2X5bu66K6uIGBmYW1pbHktcGhvdG9zYO+8iOS4jeimgeWLvumAiSBSRUFETUUgLyAuZ2l0aWdub3Jl77yM5bu656m65LuT5bqT5Y2z5Y+v77yJ44CCCgojIyMgMi4g5LiK5Lyg5pys56uZ5paH5Lu2CuaKiuacrOaWh+S7tuWkuemHjOeahOaJgOacieaWh+S7tuS4iuS8oOWIsOivpeS7k+W6k+eahCBgbWFpbmAg5YiG5pSv44CCCgojIyMgMy4g5byA5ZCvIEdpdEh1YiBQYWdlcwrku5PlupMg4oaSICoqU2V0dGluZ3MqKiDihpIgKipQYWdlcyoqIOKGkiBTb3VyY2Ug6YCJICoqRGVwbG95IGZyb20gYSBicmFuY2gqKiDihpIgQnJhbmNoIOmAiSBgbWFpbmAgLyBgL3Jvb3RgIOKGkiBTYXZl44CCCueojeetiSAx4oCTMiDliIbpkp/vvIzorr/pl67lnLDlnYDlvaLlpoLvvJoKCmBgYApodHRwczovLzzkvaDnmoTnlKjmiLflkI0+LmdpdGh1Yi5pby9mYW1pbHktcGhvdG9zLwpgYGAKCiMjIOS6jOOAgemFjee9ruS4iuS8oOWvhumSpe+8iOS7peWQjuavj+W5tOS4iuS8oOeUqO+8iQoK572R56uZ6YeM6YKj5Liq44CM5LiK5Lyg5paw55qE5LiA5bm044CN5oyJ6ZKu77yM6Z2g5LiA5oqKKirkuIrkvKDlr4bpkqUqKu+8iEdpdEh1YiDnmoTkuKrkurrorr/pl67ku6TniYzvvInlt6XkvZzjgILlroPlj6rlrZjlnKjkvaDoh6rlt7HnmoTmtY/op4jlmajvvIzkuI3kvJrkuIrkvKDliLDku7vkvZXmnI3liqHlmajjgIIKCiMjIyDnlJ/miJDlr4bpkqXvvIjlj6rlgZrkuIDmrKHvvIkKMS4g5omT5byAIDxodHRwczovL2dpdGh1Yi5jb20vc2V0dGluZ3MvcGVyc29uYWwtYWNjZXNzLXRva2Vucy9uZXc+CjIuICoqVG9rZW4gbmFtZSoq77ya6ZqP5L6/5aGr77yM5L6L5aaCIGDlrrbluq3nm7jlhozkuIrkvKBgCjMuICoqRXhwaXJhdGlvbioq77ya5bu66K6u6YCJIDEg5bm05oiW6Ieq5a6a5LmJ5pu05LmFCjQuICoqUmVwb3NpdG9yeSBhY2Nlc3MqKu+8mumAiSAqKk9ubHkgc2VsZWN0IHJlcG9zaXRvcmllcyoqIOKGkiDli77pgInkvaDnmoTnm7jlhozku5PlupMKNS4gKipQZXJtaXNzaW9ucyoqIOKGkiAqKkNvbnRlbnRzKirvvJrpgIkgKipSZWFkIGFuZCB3cml0ZSoqCjYuIOeCuSAqKkdlbmVyYXRlIHRva2VuKirvvIzlpI3liLbpgqPkuLIgYGdpdGh1Yl9wYXRfLi4uYCDlvIDlpLTnmoTlrZfnrKbvvIgqKuWPquaYvuekuuS4gOasoe+8jOWKoeW/heS/neWtmOWlvSoq77yJCgojIyMg5aGr5YaZ5LuT5bqT5L+h5oGvCue8lui+kSBganMvY29uZmlnLmpzYO+8jOaKiui/meS4pOihjOaUueaIkOS9oOeahOWunumZheS/oeaBr++8mgoKYGBganMKb3duZXI6ICLkvaDnmoRHaXRIdWLnlKjmiLflkI0iLApyZXBvOiAgImZhbWlseS1waG90b3MiLApicmFuY2g6ICJtYWluIgpgYGAKCiMjIyDku6XlkI7mr4/lubTmgI7kuYjkuIrkvKAKMS4g5omT5byA572R56uZIOKGkiDlj7PkuIrop5LjgIzkuIrkvKDmlrDnmoTkuIDlubTjgI0KMi4g57KY6LS05a+G6ZKl77yI5Yu+6YCJIuiusOS9j+i/meWPsOiuvuWkhyLku6XlkI7lsLHkuI3nlKjlho3otLTvvIkKMy4g5aGr5bm05Lu944CB5qCH6aKY44CB5pel5pyf44CB5Zyw54K577yM6YCJ5oup6L+Z5LiA5bm055qE5ZCI54Wn77yI5Y+v5aSa6YCJ77yJCjQuIOeCueOAjOS4iuS8oOWIsOebuOWGjOOAjeKGkiDnqI3nrYnniYfliLsg4oaSIOWbnummlumhteWIt+aWsOWNs+WPrwoK5LiK5Lyg6aG15Lya6Ieq5Yqo5oqK54Wn54mH5pS+6L+bIGBwaG90b3MvPOW5tOS7vT4vYCDlubbmm7TmlrAgYGRhdGEvYWxidW1zLmpzb25g77yMR2l0SHViIFBhZ2VzIOmAmuW4uOWcqOWHoOWNgeenkuWQjuabtOaWsOOAggoKIyMg5LiJ44CB5a6J5YWo6K+05piOCgotIOS7pOeJjOWPquWvuSoq5Y2V5Liq5LuT5bqTKirnmoQgQ29udGVudHMg5pyJ6K+75YaZ5p2D6ZmQ77yM5rOE6Zyy5b2x5ZON6IyD5Zu05b6I5bCP44CCCi0g5Luk54mM5a2Y5Zyo5rWP6KeI5ZmoIGBsb2NhbFN0b3JhZ2Vg77yM5LiN5Lya5YaZ6L+b5LuT5bqT44CB5LiN5Lya5Ye6546w5Zyo572R6aG15rqQ56CB6YeM44CCCi0g5a625bqt54Wn54mH6Iul5LiN5oOz5YWs5byA77yM5Y+v5oqK5LuT5bqT6K6+5Li6ICoqUHJpdmF0ZSoq77yb5L2GIEdpdEh1YiBQYWdlcyDlhY3otLnniYjnp4HmnInku5PlupPpnIAgUHJvL1RlYW3vvIzmiJbnlKjlhbbku5bmiZjnrqHmlrnlvI/jgIIKCiMjIOWbm+OAgeW4uOingemXrumimAoKLSAqKuS4iuS8oOaKpSA0MDEvNDAzKirvvJrku6TniYzov4fmnJ/miJbmnYPpmZDkuI3otrMg4oaSIOmHjeaWsOeUn+aIkOS4gOS4qu+8jOehruiupOWLvumAieS6hiBDb250ZW50czogUmVhZCBhbmQgd3JpdGXvvIzkuJTmjojmnYPkuobmraPnoa7nmoTku5PlupPjgIIKLSAqKuS4iuS8oOaIkOWKn+S9hummlumhteayoeWPmCoq77yaR2l0SHViIFBhZ2VzIOaciee8k+WtmO+8jOetiSAxIOWIhumSn+aIluW8uuWIt++8iENtZC9DdHJsICsgU2hpZnQgKyBS77yJ44CCCi0gKirmg7PmlLnmn5DkuIDlubTnhafniYcqKu+8mumHjeaWsOeUqOWQjOS4gOW5tOS7veS4iuS8oO+8jOaWsOeFp+eJh+S8mui/veWKoOWIsOivpeW5tO+8m+aXp+eFp+eJh+WPr+WcqOS7k+W6k+mHjOaJi+WKqOWIoOmZpOOAggo=
+# 我们家的年 · 全家福相册
+
+扈小波 · 谢四燕 · 扈愈一家的年度全家福网站，基于 GitHub Pages，纯静态、免服务器。
+
+## 目录结构
+
+```
+family-photos/
+├── index.html          相册主页（时间线 + 灯箱）
+├── upload.html         上传页（输入「上传密钥」后可新增年份）
+├── css/style.css
+├── js/
+│   ├── config.js       ← 需要填写 GitHub 用户名 / 仓库名
+│   ├── app.js          相册渲染
+│   └── upload.js       上传逻辑
+├── data/albums.json    相册清单（每年一条，上传时自动更新）
+├── photos/2011/ …      按年份存放的照片
+└── README.md
+```
+
+现有照片年份：2011、2013、2018、2019、2020、2021、2022、2023、2024、2025。
+
+## 一、首次上线（3 步）
+
+### 1. 新建仓库
+在 GitHub 上新建一个 **Public** 仓库，名字建议 `family-photos`（不要勾选 README / .gitignore，建空仓库即可）。
+
+### 2. 上传本站文件
+把本文件夹里的所有文件上传到该仓库的 `main` 分支。
+
+### 3. 开启 GitHub Pages
+仓库 → **Settings** → **Pages** → Source 选 **Deploy from a branch** → Branch 选 `main` / `/root` → Save。
+稍等 1–2 分钟，访问地址形如：
+
+```
+https://<你的用户名>.github.io/family-photos/
+```
+
+## 二、配置上传密钥（以后每年上传用）
+
+网站里那个「上传新的一年」按钮，靠一把**上传密钥**（GitHub 的个人访问令牌）工作。它只存在你自己的浏览器，不会上传到任何服务器。
+
+### 生成密钥（只做一次）
+1. 打开 <https://github.com/settings/personal-access-tokens/new>
+2. **Token name**：随便填，例如 `家庭相册上传`
+3. **Expiration**：建议选 1 年或自定义更久
+4. **Repository access**：选 **Only select repositories** → 勾选你的相册仓库
+5. **Permissions** → **Contents**：选 **Read and write**
+6. 点 **Generate token**，复制那串 `github_pat_...` 开头的字符（**只显示一次，务必保存好**）
+
+### 填写仓库信息
+编辑 `js/config.js`，把这两行改成你的实际信息：
+
+```js
+owner: "你的GitHub用户名",
+repo:  "family-photos",
+branch: "main"
+```
+
+### 以后每年怎么上传
+1. 打开网站 → 右上角「上传新的一年」
+2. 粘贴密钥（勾选"记住这台设备"以后就不用再贴）
+3. 填年份、标题、日期、地点，选择这一年的合照（可多选）
+4. 点「上传到相册」→ 稍等片刻 → 回首页刷新即可
+
+上传页会自动把照片放进 `photos/<年份>/` 并更新 `data/albums.json`，GitHub Pages 通常在几十秒后更新。
+
+## 三、安全说明
+
+- 令牌只对**单个仓库**的 Contents 有读写权限，泄露影响范围很小。
+- 令牌存在浏览器 `localStorage`，不会写进仓库、不会出现在网页源码里。
+- 家庭照片若不想公开，可把仓库设为 **Private**；但 GitHub Pages 免费版私有仓库需 Pro/Team，或用其他托管方式。
+
+## 四、常见问题
+
+- **上传报 401/403**：令牌过期或权限不足 → 重新生成一个，确认勾选了 Contents: Read and write，且授权了正确的仓库。
+- **上传成功但首页没变**：GitHub Pages 有缓存，等 1 分钟或强刷（Cmd/Ctrl + Shift + R）。
+- **想改某一年照片**：重新用同一年份上传，新照片会追加到该年；旧照片可在仓库里手动删除。
