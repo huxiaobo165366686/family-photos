@@ -188,7 +188,16 @@
       $('submit').disabled = false;
       setTimeout(function () { $('submit').disabled = false; }, 500);
     }).catch(function (e) {
-      msg('发布失败：' + e.message + '。请检查令牌权限（需要 Contents 读写）与 config.js 配置。', 'err');
+      var m = e.message || '';
+      // fetch 的网络层失败（Failed to fetch / Load failed / NetworkError）不是权限问题
+      var isNetwork = m.indexOf('HTTP ') !== 0 && /fetch|load failed|network|timeout|failed/i.test(m);
+      if (isNetwork) {
+        msg('无法连接 GitHub 服务器——这是网络问题，不是令牌问题。若你的网络访问 github.com 受限（如在国内网络），请把照片发给我由我代传，或换用可访问 GitHub 的网络后重试。', 'err');
+      } else if (/^401|^403/.test(m)) {
+        msg('令牌无效或权限不足：请确认生成的是 Fine-grained token，且勾选了本仓库的 Contents: Read and write 权限，然后重新粘贴。', 'err');
+      } else {
+        msg('发布失败：' + m, 'err');
+      }
       $('submit').disabled = false;
       progress(0);
       $('progress').style.display = 'none';
