@@ -105,6 +105,8 @@
     var year = $('year').value.trim();
     var title = $('title').value.trim() || (year + ' 年除夕留念');
     var datetime = $('datetime').value.trim();
+    var kind = document.querySelector('.type.on') ? document.querySelector('.type.on').dataset.t : 'annual';
+    var tag = $('tag').value.trim() || (kind === 'event' ? '特别日子' : '除夕');
     var place = $('place').value.trim();
     var note = $('note').value.trim();
     var ext = function (name) {
@@ -134,10 +136,13 @@
       }
       var isNewAlbum = !album;
       if (isNewAlbum) {
-        album = { year: +year, title: title, datetime: datetime, place: place, note: note, cover: '', photos: [] };
+        var uid = (kind === 'event' ? 'e' : 'y') + year + '-' + Date.now().toString(36);
+        album = { id: uid, type: kind, tag: tag, year: +year, title: title, datetime: datetime, place: place, note: note, cover: '', photos: [], captions: [] };
         data.albums.unshift(album);
       } else {
         album.photos = album.photos || [];
+        album.type = kind;
+        album.tag = tag;
       }
 
       // 2) 逐张上传照片
@@ -167,6 +172,8 @@
         if (datetime) album.datetime = datetime.replace('T',' ');
         if (place) album.place = place;
         if (note) album.note = note;
+        if (!album.captions) album.captions = [];
+        if (note) album.captions[0] = note;
 
         // 按年份倒序
         data.albums.sort(function (a, b) { return b.year - a.year; });
@@ -190,6 +197,18 @@
 
   // ===== 事件 =====
   document.addEventListener('DOMContentLoaded', function () {
+    // 类型切换
+    Array.prototype.forEach.call(document.querySelectorAll('.type'), function (t) {
+      t.addEventListener('click', function () {
+        Array.prototype.forEach.call(document.querySelectorAll('.type'), function (x) { x.classList.remove('on'); });
+        t.classList.add('on');
+        var ev = t.dataset.t === 'event';
+        $('tag').value = ev ? '生日' : '除夕';
+        $('title').placeholder = ev ? '例如：扈愈十岁生日' : '2026 除夕夜留念';
+        $('yearLabel').textContent = '年份';
+      });
+    });
+
     // 恢复令牌
     if (localStorage.getItem(TOKEN_KEY)) $('token').value = localStorage.getItem(TOKEN_KEY);
     $('remember').checked = !!localStorage.getItem(TOKEN_KEY);
@@ -225,7 +244,7 @@
     $('submit').addEventListener('click', submit);
     $('clear').addEventListener('click', function () {
       files = [];
-      ['year','datetime','title','place','note'].forEach(function (id) { $(id).value = ''; });
+      ['year','datetime','tag','title','place','note'].forEach(function (id) { $(id).value = ''; });
       renderThumbs();
       $('msg').className = 'msg';
       $('progress').style.display = 'none';
