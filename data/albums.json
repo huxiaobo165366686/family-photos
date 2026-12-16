@@ -1,7 +1,7 @@
 {
   "familyName": "扈小波 · 谢四燕 · 扈愈一家",
   "siteTitle": "我们家的年",
-  "subtitle": "一年一张全家福，记录团圆的模样",
+  "subtitle": "一年一张全家福，把日子过成珍藏",
   "albums": [
     {
       "year": 2025,
@@ -12,7 +12,8 @@
       "cover": "photos/2025/family-2025.inline.jpg",
       "photos": [
         "photos/2025/family-2025.inline.jpg"
-      ]
+      ],
+      "datetime": "2026-02-16 14:56:00"
     },
     {
       "year": 2024,
@@ -23,7 +24,8 @@
       "cover": "photos/2024/family-2024.inline.jpg",
       "photos": [
         "photos/2024/family-2024.inline.jpg"
-      ]
+      ],
+      "datetime": "2025-01-28 21:13:08"
     },
     {
       "year": 2023,
@@ -34,84 +36,109 @@
       "cover": "photos/2023/family-2023.inline.jpg",
       "photos": [
         "photos/2023/family-2023.inline.jpg"
-      ]
+      ],
+      "datetime": "2024-02-09 00:00:00"
     },
     {
       "year": 2022,
       "title": "2022 年底除夕夜留念",
       "date": "2023-01-21",
-      "place": "内江 龙湾半岛小区",
+      "place": "内江 龙湾半岛小区（张静家）",
       "note": "围坐一堂，就是最好的年。",
       "cover": "photos/2022/family-2022.inline.jpg",
       "photos": [
         "photos/2022/family-2022.inline.jpg"
-      ]
+      ],
+      "datetime": "2023-01-21 18:50:00"
     },
     {
       "year": 2021,
       "title": "2021 年除夕留念",
       "date": "",
-      "place": "",
+      "place": "四川内江 龙湾半岛小区（张静家）",
       "note": "新的一年，平安喜乐。",
       "cover": "photos/2021/family-2021.inline.jpg",
       "photos": [
         "photos/2021/family-2021.inline.jpg"
-      ]
+      ],
+      "datetime": "2022-02-01 00:00:00"
     },
     {
       "year": 2020,
       "title": "2020 年除夕夜留念",
       "date": "",
-      "place": "",
+      "place": "内江 碑木镇（谢伟家）",
       "note": "特别的一年，团圆更显珍贵。",
       "cover": "photos/2020/family-2020.inline.jpg",
       "photos": [
         "photos/2020/family-2020.inline.jpg"
-      ]
+      ],
+      "datetime": "2021-02-11 21:14:00"
     },
     {
       "year": 2019,
       "title": "2019 年底除夕夜留念",
       "date": "",
-      "place": "",
+      "place": "泸州 水晶城小区3-701",
       "note": "笑容里藏着成长的痕迹。",
       "cover": "photos/2019/family-2019.inline.jpg",
       "photos": [
         "photos/2019/family-2019.inline.jpg"
-      ]
+      ],
+      "datetime": "2020-01-24 19:02:00"
     },
     {
       "year": 2018,
       "title": "2018 年除夕夜留念",
       "date": "",
-      "place": "",
+      "place": "泸州 水晶城小区3-701",
       "note": "日子越过越有滋味。",
       "cover": "photos/2018/family-2018.inline.jpg",
       "photos": [
         "photos/2018/family-2018.inline.jpg"
-      ]
+      ],
+      "datetime": "2019-02-04 15:52:00"
     },
     {
       "year": 2013,
       "title": "2013 年除夕留念",
       "date": "",
-      "place": "",
+      "place": "泸州 水晶城3-701",
       "note": "那年你们还小，我们正年轻。",
       "cover": "photos/2013/family-2013.inline.jpg",
       "photos": [
         "photos/2013/family-2013.inline.jpg"
-      ]
+      ],
+      "datetime": "2014-01-30 00:00:00"
     },
     {
       "year": 2011,
       "title": "2011 年春节留念",
       "date": "",
-      "place": "",
+      "place": "珠海 海滨公园",
       "note": "故事的起点，一家人在一起。",
       "cover": "photos/2011/family-2011.inline.jpg",
       "photos": [
         "photos/2011/family-2011.inline.jpg"
-      ]
+      ],
+      "datetime": "2011-02-03 11:10:00"
+    }
+  ],
+  "members": [
+    {
+      "name": "扈小波",
+      "birthYear": 1984,
+      "relation": "爸爸"
+    },
+    {
+      "name": "谢四燕",
+      "birthYear": 1986,
+      "relation": "妈妈"
+    },
+    {
+      "name": "扈愈",
+      "birthYear": 2009,
+      "relation": "儿子"
     }
   ]
 }
