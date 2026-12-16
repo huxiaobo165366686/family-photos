@@ -76,21 +76,21 @@ img{display:block;max-width:100%}
 
 /* 章节 */
 .people,.line-sec{padding:36px 0 88px;border-top:1px solid var(--line)}
-.band-head{display:flex;align-items:flex-start;gap:18px;padding:44px 0 34px}
+.band-head{display:flex;align-items:flex-start;gap:14px;padding:26px 0 20px}
 .band-index{font-family:var(--mono);font-size:12px;color:var(--gold);border:1px solid var(--gold-l);padding:4px 8px;margin-top:6px}
-.band-head h2{font-family:var(--serif);font-size:28px;font-weight:400;letter-spacing:.12em;margin:0}
+.band-head h2{font-family:var(--serif);font-size:22px;font-weight:400;letter-spacing:.12em;margin:0}
 .band-head p{color:var(--ink-3);font-size:13px;margin:6px 0 0}
 
 /* 一家人 */
-.people-grid{display:flex;flex-wrap:wrap;gap:10px}
-.person{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);padding:12px 18px;min-width:210px;transition:.2s}
+.people-grid{display:flex;flex-wrap:wrap;gap:8px}
+.person{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);padding:7px 12px;min-width:170px;transition:.2s}
 .person:hover{border-color:var(--gold-l);background:#fff}
-.person-name{font-family:var(--serif);font-size:17px;letter-spacing:.08em}
-.person-meta{font-size:11px;color:var(--ink-3)}
+.person-name{font-family:var(--serif);font-size:14px;letter-spacing:.06em}
+.person-meta{font-size:10px;color:var(--ink-3)}
 .person-meta i{font-style:normal;color:var(--gold-l);margin:0 4px}
-.person-age{margin-left:auto;display:flex;align-items:baseline;gap:3px;padding-left:12px;border-left:1px solid var(--line)}
-.person-age b{font-family:var(--serif);font-size:24px;font-weight:400;color:var(--seal);line-height:1}
-.person-age span{font-size:11px;color:var(--ink-3)}
+.person-age{margin-left:auto;display:flex;align-items:baseline;gap:2px;padding-left:9px;border-left:1px solid var(--line)}
+.person-age b{font-family:var(--serif);font-size:18px;font-weight:400;color:var(--seal);line-height:1}
+.person-age span{font-size:10px;color:var(--ink-3)}
 
 /* 过滤 */
 .filters{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
@@ -125,40 +125,14 @@ img{display:block;max-width:100%}
 .shot-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .5s}
 .shot-photo:hover img{transform:scale(1.03)}
 .shot-photo .badge{position:absolute;left:8px;top:8px;background:rgba(43,39,33,.78);color:#fff;font-family:var(--mono);font-size:10px;padding:3px 8px}
-/* 说明：默认平铺文字，点击才出浅色圆角框 */
-.cap-view{display:flex;align-items:center;gap:8px;margin-top:10px;padding:4px 2px;min-height:26px;cursor:text;font-family:var(--serif);font-size:13px;color:var(--ink-2);line-height:1.7;border-bottom:1px dashed transparent}
-.cap-view:hover{border-bottom-color:var(--gold-l);color:var(--ink)}
-.cap-view.empty .cap-text::before{content:"这张照片说明（可不填）";color:var(--ink-3);font-family:var(--sans);font-size:11px;opacity:.7}
-.cap-pen{opacity:0;font-size:11px;color:var(--gold);transition:.2s}
-.cap-view:hover .cap-pen,.cap-view.empty:hover .cap-pen{opacity:1}
-.cap-edit{display:none;margin-top:10px}
-.shot.editing .cap-view{display:none}
-.shot.editing .cap-edit{display:block}
-.cap-in{width:100%;border:1px solid #e3ded3;background:#fbfaf6;border-radius:5px;padding:10px 12px;font-size:13px;color:var(--ink);transition:.2s;font-family:var(--sans)}
-.cap-in:focus{outline:none;border-color:var(--gold-l);background:#fff}
-.cap-in::placeholder{color:#b6ae9f}
-.cap-save{border:1px solid #e3ded3;background:#f6f2e9;color:var(--gold);border-radius:5px;padding:9px 14px;font-size:12px;cursor:pointer;margin-top:7px;transition:.2s}
-.cap-save:hover{background:var(--gold-faint)}
-.cap-save:disabled{opacity:.5;cursor:default}
-.cap-cancel{border:0;background:transparent;color:var(--ink-3);font-size:12px;cursor:pointer;padding:9px 6px;margin-top:7px}
-.cap-cancel:hover{color:var(--ink)}
-.cap-msg{font-size:11px;color:var(--ok);margin-left:8px}
-.cap-msg.err{color:var(--err)}
-
-/* 这一年的备注 */
-.yearnote{margin-top:14px}
-.yn-view{display:flex;align-items:flex-start;gap:8px;padding:6px 2px;cursor:text;font-family:var(--serif);font-size:13px;color:var(--ink-2);line-height:1.75;border-bottom:1px dashed transparent}
-.yn-view:hover{border-bottom-color:var(--gold-l)}
-.yn-view .cap-pen{margin-top:3px}
-.yearnote.empty .yn-text::before{content:"这一年的备注（可不填）";color:var(--ink-3);font-family:var(--sans);font-size:11px;opacity:.7}
-.yn-edit{display:none}
-.yearnote.editing .yn-view{display:none}
-.yearnote.editing .yn-edit{display:block}
-.yn-in{width:100%;min-height:76px;border:1px solid #e3ded3;background:#fbfaf6;border-radius:5px;padding:11px 12px;font-size:13px;color:var(--ink);resize:vertical;transition:.2s;font-family:var(--sans);line-height:1.7}
-.yn-in:focus{outline:none;border-color:var(--gold-l);background:#fff}
-.yn-in::placeholder{color:#b6ae9f}
-.yn-actions{margin-top:8px}
-.yn-actions .cap-save{margin-top:0}
+/* 说明：两个常显填写栏，输入即保存 */
+.cap-field,.yearnote{position:relative;margin-top:10px}
+.cap-in,.yn-in{width:100%;border:1px solid #e3ded3;background:#fbfaf6;border-radius:5px;padding:9px 12px;font-size:13px;color:var(--ink);transition:.2s;font-family:var(--sans)}
+.yn-in{min-height:64px;resize:vertical;line-height:1.65}
+.cap-in:focus,.yn-in:focus{outline:none;border-color:var(--gold-l);background:#fff}
+.cap-in::placeholder,.yn-in::placeholder{color:#b6ae9f}
+.field-state{position:absolute;right:10px;bottom:-16px;font-size:10px;color:var(--ok);letter-spacing:.04em;pointer-events:none}
+.field-state.err{color:var(--err)}
 
 .ages{display:flex;gap:26px;flex-wrap:wrap;margin-top:18px;padding:13px 16px;background:var(--paper);border:1px solid var(--line)}
 .age{display:flex;flex-direction:column;gap:1px;min-width:54px}
