@@ -4,6 +4,21 @@
   "subtitle": "时间向前，我们在一张张照片里慢慢长大",
   "albums": [
     {
+      "id": "y2099-mxq7p97c",
+      "type": "annual",
+      "tag": "除夕",
+      "year": 2099,
+      "title": "连通性测试-可删",
+      "datetime": "",
+      "place": "",
+      "note": "",
+      "cover": "photos/2099/family-2099-1.jpg",
+      "photos": [
+        "photos/2099/family-2099-1.png"
+      ],
+      "captions": []
+    },
+    {
       "year": 2025,
       "title": "2025 除夕夜留念",
       "date": "2026-02-16",
