@@ -92,9 +92,8 @@
     if (CFG.owner === 'YOUR_GITHUB_USERNAME') {
       msg('请先在 js/config.js 里填写你的 GitHub 用户名和仓库名（详见 README）', 'err'); return false;
     }
-    if (t.indexOf('ghp_') !== 0 && t.indexOf('github_pat_') !== 0) {
-      msg('令牌格式看起来不对，应以 ghp_ 或 github_pat_ 开头', 'err'); return false;
-    }
+    // 不限制前缀：GitHub 令牌有多种前缀（ghp_/github_pat_/gho_/ghs_ 等），
+    // 是否有效由服务器返回的状态码判断，避免误拦截合法令牌。
     return true;
   }
 
