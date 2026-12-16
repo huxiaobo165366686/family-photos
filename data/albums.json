@@ -1,7 +1,7 @@
 {
   "familyName": "扈小波 · 谢四燕 · 扈愈一家",
   "siteTitle": "我们家的年",
-  "subtitle": "一年一张全家福，把日子过成珍藏",
+  "subtitle": "时间向前，我们在一张张照片里慢慢长大",
   "albums": [
     {
       "year": 2025,
@@ -13,7 +13,13 @@
       "photos": [
         "photos/2025/family-2025.inline.jpg"
       ],
-      "datetime": "2026-02-16 14:56:00"
+      "datetime": "2026-02-16 14:56:00",
+      "type": "annual",
+      "id": "y2025",
+      "tag": "除夕",
+      "captions": [
+        "又是一年除夕，三人同框，灯火可亲。"
+      ]
     },
     {
       "year": 2024,
@@ -25,7 +31,13 @@
       "photos": [
         "photos/2024/family-2024.inline.jpg"
       ],
-      "datetime": "2025-01-28 21:13:08"
+      "datetime": "2025-01-28 21:13:08",
+      "type": "annual",
+      "id": "y2024",
+      "tag": "除夕",
+      "captions": [
+        "新春将至，一家人整整齐齐。"
+      ]
     },
     {
       "year": 2023,
@@ -37,7 +49,13 @@
       "photos": [
         "photos/2023/family-2023.inline.jpg"
       ],
-      "datetime": "2024-02-09 00:00:00"
+      "datetime": "2024-02-09 00:00:00",
+      "type": "annual",
+      "id": "y2023",
+      "tag": "除夕",
+      "captions": [
+        "岁岁常欢愉，年年皆胜意。"
+      ]
     },
     {
       "year": 2022,
@@ -49,7 +67,13 @@
       "photos": [
         "photos/2022/family-2022.inline.jpg"
       ],
-      "datetime": "2023-01-21 18:50:00"
+      "datetime": "2023-01-21 18:50:00",
+      "type": "annual",
+      "id": "y2022",
+      "tag": "除夕",
+      "captions": [
+        "围坐一堂，就是最好的年。"
+      ]
     },
     {
       "year": 2021,
@@ -61,7 +85,13 @@
       "photos": [
         "photos/2021/family-2021.inline.jpg"
       ],
-      "datetime": "2022-02-01 00:00:00"
+      "datetime": "2022-02-01 00:00:00",
+      "type": "annual",
+      "id": "y2021",
+      "tag": "除夕",
+      "captions": [
+        "新的一年，平安喜乐。"
+      ]
     },
     {
       "year": 2020,
@@ -73,7 +103,13 @@
       "photos": [
         "photos/2020/family-2020.inline.jpg"
       ],
-      "datetime": "2021-02-11 21:14:00"
+      "datetime": "2021-02-11 21:14:00",
+      "type": "annual",
+      "id": "y2020",
+      "tag": "除夕",
+      "captions": [
+        "特别的一年，团圆更显珍贵。"
+      ]
     },
     {
       "year": 2019,
@@ -85,7 +121,13 @@
       "photos": [
         "photos/2019/family-2019.inline.jpg"
       ],
-      "datetime": "2020-01-24 19:02:00"
+      "datetime": "2020-01-24 19:02:00",
+      "type": "annual",
+      "id": "y2019",
+      "tag": "除夕",
+      "captions": [
+        "笑容里藏着成长的痕迹。"
+      ]
     },
     {
       "year": 2018,
@@ -97,7 +139,13 @@
       "photos": [
         "photos/2018/family-2018.inline.jpg"
       ],
-      "datetime": "2019-02-04 15:52:00"
+      "datetime": "2019-02-04 15:52:00",
+      "type": "annual",
+      "id": "y2018",
+      "tag": "除夕",
+      "captions": [
+        "日子越过越有滋味。"
+      ]
     },
     {
       "year": 2013,
@@ -109,7 +157,13 @@
       "photos": [
         "photos/2013/family-2013.inline.jpg"
       ],
-      "datetime": "2014-01-30 00:00:00"
+      "datetime": "2014-01-30 00:00:00",
+      "type": "annual",
+      "id": "y2013",
+      "tag": "除夕",
+      "captions": [
+        "那年你们还小，我们正年轻。"
+      ]
     },
     {
       "year": 2011,
@@ -121,7 +175,13 @@
       "photos": [
         "photos/2011/family-2011.inline.jpg"
       ],
-      "datetime": "2011-02-03 11:10:00"
+      "datetime": "2011-02-03 11:10:00",
+      "type": "annual",
+      "id": "y2011",
+      "tag": "除夕",
+      "captions": [
+        "故事的起点，一家人在一起。"
+      ]
     }
   ],
   "members": [
