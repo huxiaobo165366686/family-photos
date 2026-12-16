@@ -104,7 +104,7 @@
     btn.disabled = true;
     var year = $('year').value.trim();
     var title = $('title').value.trim() || (year + ' 年除夕留念');
-    var date = $('date').value.trim();
+    var datetime = $('datetime').value.trim();
     var place = $('place').value.trim();
     var note = $('note').value.trim();
     var ext = function (name) {
@@ -134,7 +134,7 @@
       }
       var isNewAlbum = !album;
       if (isNewAlbum) {
-        album = { year: +year, title: title, date: date, place: place, note: note, cover: '', photos: [] };
+        album = { year: +year, title: title, datetime: datetime, place: place, note: note, cover: '', photos: [] };
         data.albums.unshift(album);
       } else {
         album.photos = album.photos || [];
@@ -164,7 +164,7 @@
           album.cover = uploaded[0].replace(/\.(jpg|jpeg|png|heic|webp|gif)$/i, '.jpg');
         }
         album.title = title;
-        if (date) album.date = date;
+        if (datetime) album.datetime = datetime.replace('T',' ');
         if (place) album.place = place;
         if (note) album.note = note;
 
@@ -225,7 +225,7 @@
     $('submit').addEventListener('click', submit);
     $('clear').addEventListener('click', function () {
       files = [];
-      ['year','date','title','place','note'].forEach(function (id) { $(id).value = ''; });
+      ['year','datetime','title','place','note'].forEach(function (id) { $(id).value = ''; });
       renderThumbs();
       $('msg').className = 'msg';
       $('progress').style.display = 'none';
