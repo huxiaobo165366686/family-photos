@@ -58,7 +58,7 @@
             '<h3 class="album-year">' + a.year + '</h3>' +
             '<p class="album-title">' + (a.title || (a.year + ' 年全家福')) + '</p>' +
             (meta ? '<p class="album-meta">' + meta + '</p>' : '') +
-            (a.note ? '<p class="album-note">' + a.note + '</p>' : '') +
+            (a.note ? '<div class="album-note"><span class="note-label">备注说明</span>' + a.note.replace(/</g,'&lt;').replace(/\n/g,'<br/>') + '</div>' : '') +
           '</div>' +
         '</article>';
     }).join('');
