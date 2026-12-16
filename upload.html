@@ -6,47 +6,49 @@
   <title>上传新的一年 · 我们家的年</title>
   <link rel="stylesheet" href="css/style.css" />
   <style>
-    .admin { max-width: 720px; margin: 0 auto; padding: 54px 0 90px; }
-    .admin-head { text-align: center; margin-bottom: 40px; }
-    .admin-head h1 { font-family: var(--serif); font-size: 34px; margin: 0 0 10px; letter-spacing:.1em; }
-    .admin-head p { color: var(--ink-3); font-size: 13px; margin: 0; }
-    .panel { background: var(--panel); border: 1px solid var(--line); padding: 28px; margin-bottom: 18px; }
-    .panel h2 { font-family:var(--serif); font-size: 18px; font-weight:400; margin: 0 0 20px; display: flex; align-items: center; gap: 11px; letter-spacing:.08em; }
-    .panel h2 em { font-style: normal; width: 24px; height: 24px; border: 1px solid var(--gold-dim); color: var(--gold); font-family:var(--mono); font-size: 11px; display: grid; place-items: center; }
-    label { display: block; font-size: 12px; color: var(--ink-2); margin: 18px 0 7px; letter-spacing:.06em; }
-    input[type=text], input[type=password], input[type=number], input[type=datetime-local], textarea {
-      width: 100%; padding: 12px 14px; border: 1px solid var(--line); background: var(--bg-2);
-      font-family: var(--sans); font-size: 14px; color: var(--ink); outline:none; transition:border .2s;
+    .admin{max-width:760px;margin:0 auto;padding:46px 0 90px}
+    .admin-head{text-align:center;margin-bottom:36px}
+    .admin-head h1{font-family:var(--serif);font-size:32px;margin:0 0 8px;letter-spacing:.1em}
+    .admin-head p{color:var(--ink-3);font-size:13px;margin:0}
+    .panel{background:var(--paper);border:1px solid var(--line);padding:26px 28px;margin-bottom:16px}
+    .panel h2{font-family:var(--serif);font-size:17px;font-weight:400;margin:0 0 18px;display:flex;align-items:center;gap:10px;letter-spacing:.06em}
+    .panel h2 em{font-style:normal;width:23px;height:23px;border:1px solid var(--gold);color:var(--gold);font-family:var(--mono);font-size:11px;display:grid;place-items:center}
+    label{display:block;font-size:12px;color:var(--ink-2);margin:16px 0 6px;letter-spacing:.04em}
+    input[type=text],input[type=password],input[type=number],input[type=datetime-local],textarea,select{
+      width:100%;padding:11px 13px;border:1px solid var(--line);background:#fff;font-family:var(--sans);font-size:14px;color:var(--ink);outline:none;transition:.2s
     }
-    input:focus, textarea:focus { border-color: var(--gold); }
+    input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(166,124,61,.1)}
     ::placeholder{color:var(--ink-3)}
-    textarea { min-height: 84px; resize: vertical; }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .hint { font-size: 12px; color: var(--ink-3); margin: 10px 0 0; line-height: 1.7; }
-    .hint a, .hint strong { color: var(--gold); }
-    .drop {
-      border: 1px dashed var(--gold-dim); padding: 34px; text-align: center;
-      color: var(--ink-2); cursor: pointer; transition: .2s; background: var(--bg-2);
-    }
-    .drop:hover, .drop.drag { border-color: var(--gold); background: var(--panel); }
-    .drop strong { color: var(--gold); }
-    .thumbs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-    .thumbs img { width: 92px; height: 68px; object-fit: cover; border: 1px solid var(--line); }
-    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 28px; border:0; cursor:pointer; font-family:var(--sans); font-size:14px; letter-spacing:.08em; }
-    .btn-primary { background: var(--gold); color: var(--bg); }
-    .btn-primary:hover { background: #d9b472; }
-    .btn-primary:disabled { background: var(--ink-3); cursor: not-allowed; }
-    .btn-ghost { background: transparent; color: var(--ink-2); border: 1px solid var(--line); }
-    .actions { display: flex; gap: 12px; justify-content: center; margin-top: 6px; }
-    .msg { margin-top: 20px; padding: 13px 16px; font-size: 13px; display: none; line-height:1.6; }
-    .msg.ok { display: block; background: rgba(90,140,90,.12); color: #9bc79b; border: 1px solid rgba(90,140,90,.3); }
-    .msg.err { display: block; background: rgba(180,70,60,.12); color: #e59b92; border: 1px solid rgba(180,70,60,.3); }
-    .msg.info { display: block; background: rgba(201,163,94,.1); color: var(--gold); border: 1px solid var(--gold-dim); }
-    .back { display: inline-block; margin-bottom: 22px; color: var(--ink-2); font-size: 13px; }
-    .back:hover { color: var(--gold); }
-    .step-note { font-size: 11px; color: var(--ink-3); margin-left: auto; font-family:var(--mono); }
-    .progress { height: 4px; background: var(--line); margin-top: 16px; display: none; }
-    .progress > i { display: block; height: 100%; background: var(--gold); width: 0; transition: width .3s; }
+    textarea{min-height:78px;resize:vertical}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .hint{font-size:12px;color:var(--ink-3);margin:9px 0 0;line-height:1.7}
+    .hint a,.hint strong{color:var(--gold)}
+    .types{display:flex;gap:10px;margin-top:4px}
+    .type{flex:1;border:1px solid var(--line);background:#fff;padding:14px;text-align:center;cursor:pointer;transition:.2s}
+    .type:hover{border-color:var(--gold)}
+    .type.on{border-color:var(--seal);background:#fdf6f3}
+    .type b{display:block;font-family:var(--serif);font-size:16px;font-weight:400;letter-spacing:.08em}
+    .type span{font-size:11px;color:var(--ink-3)}
+    .type.on b{color:var(--seal)}
+    .drop{border:1px dashed var(--gold);padding:30px;text-align:center;color:var(--ink-2);cursor:pointer;transition:.2s;background:#fff}
+    .drop:hover,.drop.drag{background:#fdf9f0;border-color:var(--seal)}
+    .drop strong{color:var(--seal)}
+    .thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .thumbs img{width:92px;height:68px;object-fit:cover;border:1px solid var(--line)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 26px;border:0;cursor:pointer;font-size:14px;letter-spacing:.06em}
+    .btn-primary{background:var(--ink);color:#fff}
+    .btn-primary:hover{background:var(--seal)}
+    .btn-primary:disabled{background:var(--line);color:var(--ink-3);cursor:default}
+    .btn-ghost{background:transparent;color:var(--ink-2);border:1px solid var(--line)}
+    .actions{display:flex;gap:10px;justify-content:center}
+    .msg{margin-top:18px;padding:12px 15px;font-size:13px;display:none;line-height:1.6}
+    .msg.ok{display:block;background:#eef6ef;color:#2f7d52;border:1px solid #cfe6d6}
+    .msg.err{display:block;background:#fdf0ee;color:var(--err);border:1px solid #f0d4ce}
+    .msg.info{display:block;background:#fdf8ec;color:var(--gold);border:1px solid var(--gold-faint)}
+    .step-note{font-size:11px;color:var(--ink-3);margin-left:auto;font-family:var(--mono)}
+    .progress{height:4px;background:var(--line);margin-top:16px;display:none}
+    .progress>i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+    @media(max-width:700px){.row{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -59,8 +61,8 @@
 
   <main class="wrap admin">
     <div class="admin-head">
-      <h1>上传新的一年</h1>
-      <p>输入上传密钥，选择照片，点一下就发布到相册</p>
+      <h1>上传一张照片</h1>
+      <p>年度合影，或那些值得单独记下的日子</p>
     </div>
 
     <!-- 密钥 -->
@@ -81,10 +83,15 @@
 
     <!-- 年份信息 -->
     <section class="panel">
-      <h2><em>2</em> 这一年的信息</h2>
+      <h2><em>2</em> 这张照片的信息</h2>
+      <label>照片类型</label>
+      <div class="types">
+        <div class="type on" data-t="annual"><b>年度合影</b><span>过年 · 全家福</span></div>
+        <div class="type" data-t="event"><b>特别日子</b><span>生日 · 出游 · 纪念日</span></div>
+      </div>
       <div class="row">
         <div>
-          <label for="year">年份</label>
+          <label for="year" id="yearLabel">年份</label>
           <input type="number" id="year" min="2000" max="2100" placeholder="2026" />
         </div>
         <div>
@@ -92,6 +99,8 @@
           <input type="datetime-local" id="datetime" step="1" />
         </div>
       </div>
+      <label for="tag">标签（选填）</label>
+      <input type="text" id="tag" placeholder="除夕 / 生日 / 出游" value="除夕" />
       <label for="title">标题</label>
       <input type="text" id="title" placeholder="2026 除夕夜留念" />
       <label for="place">地点（选填）</label>
@@ -105,7 +114,7 @@
       <h2><em>3</em> 选择照片</h2>
       <div class="drop" id="drop">
         <div>把照片拖到这里，或 <strong>点击选择</strong></div>
-        <div style="font-size:12px;margin-top:6px">可一次选多张，一年不限张数；支持 JPG / PNG / HEIC</div>
+        <div style="font-size:12px;margin-top:6px">可一次选多张；支持 JPG / PNG / HEIC</div>
       </div>
       <input type="file" id="file" accept="image/*" multiple hidden />
       <div class="thumbs" id="thumbs"></div>
@@ -115,7 +124,7 @@
     <section class="panel">
       <h2><em>4</em> 发布</h2>
       <div class="actions">
-        <button class="btn btn-primary" id="submit">上传到相册</button>
+        <button class="btn btn-primary" id="submit">发布到时间轴</button>
         <button class="btn btn-ghost" id="clear">清空</button>
       </div>
       <div class="progress" id="progress"><i></i></div>
