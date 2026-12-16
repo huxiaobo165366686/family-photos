@@ -188,16 +188,19 @@
     {
       "name": "扈小波",
       "birthYear": 1984,
+      "birthDate": "1984-09-03",
       "relation": "爸爸"
     },
     {
       "name": "谢四燕",
       "birthYear": 1986,
+      "birthDate": "1986-06-21",
       "relation": "妈妈"
     },
     {
       "name": "扈愈",
       "birthYear": 2009,
+      "birthDate": "2009-06-06",
       "relation": "儿子"
     }
   ]
