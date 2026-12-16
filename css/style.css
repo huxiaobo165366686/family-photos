@@ -1,1 +1,192 @@
-LyogPT09PT09PT09PT09IOWfuuehgCA9PT09PT09PT09PT0gKi8KOnJvb3QgewogIC0taW5rOiAjMWYyMzI4OwogIC0taW5rLXNvZnQ6ICM1YjY0NzA7CiAgLS1wYXBlcjogI2ZhZjdmMjsKICAtLXBhcGVyLTI6ICNmZmZkZjk7CiAgLS1yZWQ6ICNiODM0MmM7CiAgLS1yZWQtZGFyazogIzhmMjQxZTsKICAtLWdvbGQ6ICNjOTliNWE7CiAgLS1saW5lOiAjZThlMGQ0OwogIC0tc2hhZG93OiAwIDEycHggNDBweCByZ2JhKDYwLCA0MCwgMzAsIC4xMCk7CiAgLS1mb250OiAiUGluZ0ZhbmcgU0MiLCAiSGlyYWdpbm8gU2FucyBHQiIsICJNaWNyb3NvZnQgWWFIZWkiLCAiTm90byBTYW5zIENKSyBTQyIsIHNhbnMtc2VyaWY7CiAgLS1zZXJpZjogIlNvbmd0aSBTQyIsICJTVFNvbmciLCAiTm90byBTZXJpZiBDSksgU0MiLCBzZXJpZjsKfQoKKiB7IGJveC1zaXppbmc6IGJvcmRlci1ib3g7IH0KaHRtbCB7IHNjcm9sbC1iZWhhdmlvcjogc21vb3RoOyB9CmJvZHkgewogIG1hcmdpbjogMDsKICBmb250LWZhbWlseTogdmFyKC0tZm9udCk7CiAgY29sb3I6IHZhcigtLWluayk7CiAgYmFja2dyb3VuZDogdmFyKC0tcGFwZXIpOwogIGxpbmUtaGVpZ2h0OiAxLjc7CiAgLXdlYmtpdC1mb250LXNtb290aGluZzogYW50aWFsaWFzZWQ7Cn0KYSB7IGNvbG9yOiBpbmhlcml0OyB0ZXh0LWRlY29yYXRpb246IG5vbmU7IH0KaW1nIHsgZGlzcGxheTogYmxvY2s7IG1heC13aWR0aDogMTAwJTsgfQoud3JhcCB7IHdpZHRoOiBtaW4oMTEwMHB4LCA5MnZ3KTsgbWFyZ2luOiAwIGF1dG87IH0KLmxvYWRpbmcgeyB0ZXh0LWFsaWduOiBjZW50ZXI7IGNvbG9yOiB2YXIoLS1pbmstc29mdCk7IHBhZGRpbmc6IDgwcHggMDsgfQoKLyogPT09PT09PT09PT09IOWvvOiIqiA9PT09PT09PT09PT0gKi8KLnNpdGUtaGVhZGVyIHsKICBwb3NpdGlvbjogc3RpY2t5OyB0b3A6IDA7IHotaW5kZXg6IDUwOwogIGJhY2tncm91bmQ6IHJnYmEoMjUwLCAyNDcsIDI0MiwgLjkpOwogIGJhY2tkcm9wLWZpbHRlcjogc2F0dXJhdGUoMS40KSBibHVyKDEycHgpOwogIGJvcmRlci1ib3R0b206IDFweCBzb2xpZCB2YXIoLS1saW5lKTsKfQoubmF2LWlubmVyIHsgZGlzcGxheTogZmxleDsgYWxpZ24taXRlbXM6IGNlbnRlcjsganVzdGlmeS1jb250ZW50OiBzcGFjZS1iZXR3ZWVuOyBoZWlnaHQ6IDY2cHg7IH0KLmJyYW5kIHsgZGlzcGxheTogZmxleDsgYWxpZ24taXRlbXM6IGNlbnRlcjsgZ2FwOiAxMHB4OyBmb250LXdlaWdodDogNzAwOyBsZXR0ZXItc3BhY2luZzogLjA1ZW07IH0KLmJyYW5kLW1hcmsgewogIHdpZHRoOiAzMnB4OyBoZWlnaHQ6IDMycHg7IGRpc3BsYXk6IGdyaWQ7IHBsYWNlLWl0ZW1zOiBjZW50ZXI7CiAgYmFja2dyb3VuZDogdmFyKC0tcmVkKTsgY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDhweDsKICBmb250LWZhbWlseTogdmFyKC0tc2VyaWYpOyBmb250LXNpemU6IDE4cHg7Cn0KLmJyYW5kLXRleHQgeyBmb250LXNpemU6IDE3cHg7IH0KLm5hdi1saW5rcyB7IGRpc3BsYXk6IGZsZXg7IGFsaWduLWl0ZW1zOiBjZW50ZXI7IGdhcDogMjZweDsgZm9udC1zaXplOiAxNHB4OyB9Ci5uYXYtbGlua3MgPiBhOm5vdCguYnRuLXVwbG9hZCkgeyBjb2xvcjogdmFyKC0taW5rLXNvZnQpOyB0cmFuc2l0aW9uOiBjb2xvciAuMnM7IH0KLm5hdi1saW5rcyA+IGE6bm90KC5idG4tdXBsb2FkKTpob3ZlciB7IGNvbG9yOiB2YXIoLS1yZWQpOyB9Ci5idG4tdXBsb2FkIHsKICBkaXNwbGF5OiBpbmxpbmUtZmxleDsgYWxpZ24taXRlbXM6IGNlbnRlcjsgZ2FwOiA3cHg7CiAgcGFkZGluZzogOXB4IDE1cHg7IGJvcmRlci1yYWRpdXM6IDk5OXB4OwogIGJhY2tncm91bmQ6IHZhcigtLXJlZCk7IGNvbG9yOiAjZmZmOyBmb250LXdlaWdodDogNjAwOyBmb250LXNpemU6IDEzcHg7CiAgYm94LXNoYWRvdzogMCA0cHggMTRweCByZ2JhKDE4NCwgNTIsIDQ0LCAuMjgpOwogIHRyYW5zaXRpb246IHRyYW5zZm9ybSAuMnMsIGJhY2tncm91bmQgLjJzOwp9Ci5idG4tdXBsb2FkOmhvdmVyIHsgYmFja2dyb3VuZDogdmFyKC0tcmVkLWRhcmspOyB0cmFuc2Zvcm06IHRyYW5zbGF0ZVkoLTFweCk7IH0KCi8qID09PT09PT09PT09PSDkuLvop4bop4kgPT09PT09PT09PT09ICovCi5oZXJvIHsgcG9zaXRpb246IHJlbGF0aXZlOyBvdmVyZmxvdzogaGlkZGVuOyBwYWRkaW5nOiA5MHB4IDAgNzBweDsgdGV4dC1hbGlnbjogY2VudGVyOyB9Ci5oZXJvLWdsb3cgewogIHBvc2l0aW9uOiBhYnNvbHV0ZTsgaW5zZXQ6IC00MCUgMjAlIGF1dG87IGhlaWdodDogNTAwcHg7CiAgYmFja2dyb3VuZDogcmFkaWFsLWdyYWRpZW50KGVsbGlwc2UsIHJnYmEoMjAxLCAxNTUsIDkwLCAuMTgpLCB0cmFuc3BhcmVudCA2NSUpOwogIHBvaW50ZXItZXZlbnRzOiBub25lOwp9Ci5oZXJvLWlubmVyIHsgcG9zaXRpb246IHJlbGF0aXZlOyB9Ci5oZXJvLWV5ZWJyb3cgeyBjb2xvcjogdmFyKC0tZ29sZCk7IGxldHRlci1zcGFjaW5nOiAuMzVlbTsgZm9udC1zaXplOiAxMnB4OyBtYXJnaW46IDAgMCAxOHB4OyB9Ci5oZXJvLXRpdGxlIHsgZm9udC1mYW1pbHk6IHZhcigtLXNlcmlmKTsgZm9udC1zaXplOiBjbGFtcCgzOHB4LCA3dncsIDY4cHgpOyBtYXJnaW46IDA7IGxldHRlci1zcGFjaW5nOiAuMDZlbTsgbGluZS1oZWlnaHQ6IDEuMjsgfQouaGVyby10aXRsZSBzcGFuIHsgY29sb3I6IHZhcigtLXJlZCk7IH0KLmhlcm8tc3ViIHsgY29sb3I6IHZhcigtLWluay1zb2Z0KTsgbWFyZ2luOiAxOHB4IDAgMDsgZm9udC1zaXplOiAxNXB4OyBsZXR0ZXItc3BhY2luZzogLjEyZW07IH0KLmhlcm8tZGVzYyB7IGNvbG9yOiB2YXIoLS1pbmstc29mdCk7IG1hcmdpbjogMjZweCAwIDA7IGZvbnQtc2l6ZTogMTZweDsgfQouc2Nyb2xsLWN1ZSB7IGRpc3BsYXk6IGlubGluZS1mbGV4OyBmbGV4LWRpcmVjdGlvbjogY29sdW1uOyBhbGlnbi1pdGVtczogY2VudGVyOyBnYXA6IDZweDsgbWFyZ2luLXRvcDogNDZweDsgY29sb3I6IHZhcigtLWdvbGQpOyBmb250LXNpemU6IDEycHg7IGxldHRlci1zcGFjaW5nOiAuMWVtOyB9Ci5zY3JvbGwtY3VlIHN2ZyB7IGFuaW1hdGlvbjogYm9iIDEuOHMgZWFzZS1pbi1vdXQgaW5maW5pdGU7IH0KQGtleWZyYW1lcyBib2IgeyAwJSwxMDAlIHsgdHJhbnNmb3JtOiB0cmFuc2xhdGVZKDApOyB9IDUwJSB7IHRyYW5zZm9ybTogdHJhbnNsYXRlWSg2cHgpOyB9IH0KCi8qID09PT09PT09PT09PSDlubTku73lr7zoiKogPT09PT09PT09PT09ICovCi55ZWFyLXN0cmlwIHsKICBwb3NpdGlvbjogc3RpY2t5OyB0b3A6IDY2cHg7IHotaW5kZXg6IDQwOwogIGRpc3BsYXk6IGZsZXg7IGdhcDogOHB4OyBvdmVyZmxvdy14OiBhdXRvOwogIHBhZGRpbmc6IDEycHggbWF4KDR2dywgY2FsYygoMTAwdncgLSAxMTAwcHgpLzIpKTsKICBiYWNrZ3JvdW5kOiByZ2JhKDI1MCwgMjQ3LCAyNDIsIC45NSk7CiAgYmFja2Ryb3AtZmlsdGVyOiBibHVyKDEwcHgpOwogIGJvcmRlci1ib3R0b206IDFweCBzb2xpZCB2YXIoLS1saW5lKTsKICBzY3JvbGxiYXItd2lkdGg6IG5vbmU7Cn0KLnllYXItc3RyaXA6Oi13ZWJraXQtc2Nyb2xsYmFyIHsgZGlzcGxheTogbm9uZTsgfQoueWVhci1zdHJpcCBhIHsKICBmbGV4OiAwIDAgYXV0bzsgcGFkZGluZzogNXB4IDE0cHg7IGJvcmRlci1yYWRpdXM6IDk5OXB4OwogIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpbmUpOyBjb2xvcjogdmFyKC0taW5rLXNvZnQpOyBmb250LXNpemU6IDEzcHg7CiAgdHJhbnNpdGlvbjogYWxsIC4yczsKfQoueWVhci1zdHJpcCBhOmhvdmVyLCAueWVhci1zdHJpcCBhLmFjdGl2ZSB7IGJhY2tncm91bmQ6IHZhcigtLXJlZCk7IGJvcmRlci1jb2xvcjogdmFyKC0tcmVkKTsgY29sb3I6ICNmZmY7IH0KCi8qID09PT09PT09PT09PSDml7bpl7Tnur8gPT09PT09PT09PT09ICovCi5zZWN0aW9uLWhlYWQgeyB0ZXh0LWFsaWduOiBjZW50ZXI7IHBhZGRpbmc6IDY2cHggMCAzNHB4OyB9Ci5zZWN0aW9uLWhlYWQgaDIgeyBmb250LWZhbWlseTogdmFyKC0tc2VyaWYpOyBmb250LXNpemU6IDMwcHg7IG1hcmdpbjogMDsgbGV0dGVyLXNwYWNpbmc6IC4xZW07IH0KLnNlY3Rpb24taGVhZCBwIHsgY29sb3I6IHZhcigtLWluay1zb2Z0KTsgZm9udC1zaXplOiAxNHB4OyBtYXJnaW46IDhweCAwIDA7IH0KCi50aW1lbGluZSB7IHBvc2l0aW9uOiByZWxhdGl2ZTsgcGFkZGluZy1ib3R0b206IDQwcHg7IH0KLnRpbWVsaW5lOjpiZWZvcmUgewogIGNvbnRlbnQ6ICIiOyBwb3NpdGlvbjogYWJzb2x1dGU7IGxlZnQ6IDUwJTsgdG9wOiAwOyBib3R0b206IDA7CiAgd2lkdGg6IDJweDsgYmFja2dyb3VuZDogbGluZWFyLWdyYWRpZW50KHZhcigtLWxpbmUpLCB2YXIoLS1nb2xkKSwgdmFyKC0tbGluZSkpOwogIHRyYW5zZm9ybTogdHJhbnNsYXRlWCgtNTAlKTsKfQouYWxidW0gewogIHBvc2l0aW9uOiByZWxhdGl2ZTsgZGlzcGxheTogZ3JpZDsgZ3JpZC10ZW1wbGF0ZS1jb2x1bW5zOiAxZnIgNjBweCAxZnI7CiAgYWxpZ24taXRlbXM6IGNlbnRlcjsgbWFyZ2luLWJvdHRvbTogNDZweDsKfQouYWxidW0gLnBob3RvLWNhcmQgeyBncmlkLWNvbHVtbjogMTsgfQouYWxidW06bnRoLWNoaWxkKGV2ZW4pIC5waG90by1jYXJkIHsgZ3JpZC1jb2x1bW46IDM7IH0KLmFsYnVtIC5hbGJ1bS1pbmZvIHsgZ3JpZC1jb2x1bW46IDM7IHBhZGRpbmc6IDAgMzRweDsgfQouYWxidW06bnRoLWNoaWxkKGV2ZW4pIC5hbGJ1bS1pbmZvIHsgZ3JpZC1jb2x1bW46IDE7IHRleHQtYWxpZ246IHJpZ2h0OyBwYWRkaW5nOiAwIDM0cHggMCAwOyB9Ci5hbGJ1bSAubm9kZSB7CiAgZ3JpZC1jb2x1bW46IDI7IGdyaWQtcm93OiAxOyBqdXN0aWZ5LXNlbGY6IGNlbnRlcjsgei1pbmRleDogMjsKICB3aWR0aDogMTRweDsgaGVpZ2h0OiAxNHB4OyBib3JkZXItcmFkaXVzOiA1MCU7CiAgYmFja2dyb3VuZDogdmFyKC0tcGFwZXIpOyBib3JkZXI6IDNweCBzb2xpZCB2YXIoLS1yZWQpOwp9CgoucGhvdG8tY2FyZCB7CiAgcG9zaXRpb246IHJlbGF0aXZlOyBib3JkZXItcmFkaXVzOiAxNHB4OyBvdmVyZmxvdzogaGlkZGVuOyBjdXJzb3I6IHpvb20taW47CiAgYmFja2dyb3VuZDogI2RkZDsgYm94LXNoYWRvdzogdmFyKC0tc2hhZG93KTsKICB0cmFuc2l0aW9uOiB0cmFuc2Zvcm0gLjM1cyBlYXNlLCBib3gtc2hhZG93IC4zNXMgZWFzZTsKfQoucGhvdG8tY2FyZDpob3ZlciB7IHRyYW5zZm9ybTogdHJhbnNsYXRlWSgtNnB4KTsgYm94LXNoYWRvdzogMCAyMHB4IDUwcHggcmdiYSg2MCw0MCwzMCwuMTgpOyB9Ci5waG90by1jYXJkIGltZyB7IHdpZHRoOiAxMDAlOyBhc3BlY3QtcmF0aW86IDQvMzsgb2JqZWN0LWZpdDogY292ZXI7IHRyYW5zaXRpb246IHRyYW5zZm9ybSAuNXMgZWFzZTsgfQoucGhvdG8tY2FyZDpob3ZlciBpbWcgeyB0cmFuc2Zvcm06IHNjYWxlKDEuMDQpOyB9Ci5waG90by1jYXJkIC5jb3VudCB7CiAgcG9zaXRpb246IGFic29sdXRlOyByaWdodDogMTJweDsgYm90dG9tOiAxMnB4OwogIGJhY2tncm91bmQ6IHJnYmEoMCwwLDAsLjYpOyBjb2xvcjogI2ZmZjsgZm9udC1zaXplOiAxMXB4OwogIHBhZGRpbmc6IDNweCA5cHg7IGJvcmRlci1yYWRpdXM6IDk5OXB4Owp9Ci5hbGJ1bS15ZWFyIHsgZm9udC1mYW1pbHk6IHZhcigtLXNlcmlmKTsgZm9udC1zaXplOiA0NnB4OyBjb2xvcjogdmFyKC0tcmVkKTsgbGluZS1oZWlnaHQ6IDE7IG1hcmdpbjogMDsgfQouYWxidW0tdGl0bGUgeyBmb250LXNpemU6IDE2cHg7IGZvbnQtd2VpZ2h0OiA2MDA7IG1hcmdpbjogMTJweCAwIDZweDsgfQouYWxidW0tbWV0YSB7IGNvbG9yOiB2YXIoLS1nb2xkKTsgZm9udC1zaXplOiAxMnB4OyB9Ci5hbGJ1bS1ub3RlIHsgY29sb3I6IHZhcigtLWluay1zb2Z0KTsgZm9udC1zaXplOiAxNHB4OyBtYXJnaW46IDE0cHggMCAwOyBmb250LXN0eWxlOiBpdGFsaWM7IH0KCi8qID09PT09PT09PT09PSDlhbPkuo4gPT09PT09PT09PT09ICovCi5hYm91dCB7IGJhY2tncm91bmQ6IHZhcigtLXBhcGVyLTIpOyBib3JkZXItdG9wOiAxcHggc29saWQgdmFyKC0tbGluZSk7IGJvcmRlci1ib3R0b206IDFweCBzb2xpZCB2YXIoLS1saW5lKTsgbWFyZ2luLXRvcDogNDBweDsgcGFkZGluZzogNzBweCAwOyB9Ci5hYm91dC1pbm5lciB7IGRpc3BsYXk6IGdyaWQ7IGdyaWQtdGVtcGxhdGUtY29sdW1uczogMS40ZnIgMWZyOyBnYXA6IDYwcHg7IGFsaWduLWl0ZW1zOiBjZW50ZXI7IH0KLmFib3V0LWV5ZWJyb3cgeyBjb2xvcjogdmFyKC0tZ29sZCk7IGxldHRlci1zcGFjaW5nOiAuM2VtOyBmb250LXNpemU6IDExcHg7IG1hcmdpbjogMCAwIDEwcHg7IH0KLmFib3V0IGgyIHsgZm9udC1mYW1pbHk6IHZhcigtLXNlcmlmKTsgZm9udC1zaXplOiAyOHB4OyBtYXJnaW46IDAgMCAxOHB4OyB9Ci5hYm91dC10ZXh0IHsgY29sb3I6IHZhcigtLWluay1zb2Z0KTsgZm9udC1zaXplOiAxNXB4OyBtYXJnaW46IDAgMCAxMnB4OyB9Ci5hYm91dC1jYXJkIHsgZGlzcGxheTogZmxleDsgZ2FwOiAyMnB4OyBqdXN0aWZ5LWNvbnRlbnQ6IGNlbnRlcjsgfQouc3RhdCB7IHRleHQtYWxpZ246IGNlbnRlcjsgfQouc3RhdCBzdHJvbmcgeyBkaXNwbGF5OiBibG9jazsgZm9udC1mYW1pbHk6IHZhcigtLXNlcmlmKTsgZm9udC1zaXplOiAzOHB4OyBjb2xvcjogdmFyKC0tcmVkKTsgbGluZS1oZWlnaHQ6IDE7IH0KLnN0YXQgc3BhbiB7IGZvbnQtc2l6ZTogMTJweDsgY29sb3I6IHZhcigtLWluay1zb2Z0KTsgfQoKLnNpdGUtZm9vdGVyIHsgdGV4dC1hbGlnbjogY2VudGVyOyBwYWRkaW5nOiAzNnB4IDA7IGZvbnQtc2l6ZTogMTNweDsgY29sb3I6IHZhcigtLWluay1zb2Z0KTsgfQouc2l0ZS1mb290ZXIgLndyYXAgeyBkaXNwbGF5OiBmbGV4OyBqdXN0aWZ5LWNvbnRlbnQ6IHNwYWNlLWJldHdlZW47IGFsaWduLWl0ZW1zOiBjZW50ZXI7IH0KLnNpdGUtZm9vdGVyIGEgeyBjb2xvcjogdmFyKC0tZ29sZCk7IH0KCi8qID09PT09PT09PT09PSDnga/nrrEgPT09PT09PT09PT09ICovCi5saWdodGJveCB7CiAgcG9zaXRpb246IGZpeGVkOyBpbnNldDogMDsgei1pbmRleDogMTAwOyBiYWNrZ3JvdW5kOiByZ2JhKDE4LDE2LDE0LC45NCk7CiAgZGlzcGxheTogbm9uZTsgYWxpZ24taXRlbXM6IGNlbnRlcjsganVzdGlmeS1jb250ZW50OiBjZW50ZXI7IHBhZGRpbmc6IDYwcHggODBweDsKfQoubGlnaHRib3gub3BlbiB7IGRpc3BsYXk6IGZsZXg7IH0KLmxpZ2h0Ym94IGZpZ3VyZSB7IG1hcmdpbjogMDsgbWF4LXdpZHRoOiA5MnZ3OyB0ZXh0LWFsaWduOiBjZW50ZXI7IH0KLmxpZ2h0Ym94IGltZyB7IG1heC13aWR0aDogMTAwJTsgbWF4LWhlaWdodDogNzh2aDsgb2JqZWN0LWZpdDogY29udGFpbjsgYm9yZGVyLXJhZGl1czogNnB4OyB9Ci5saWdodGJveCBmaWdjYXB0aW9uIHsgY29sb3I6ICNlOGUwZDQ7IGZvbnQtc2l6ZTogMTRweDsgbWFyZ2luLXRvcDogMTZweDsgbGV0dGVyLXNwYWNpbmc6IC4wNWVtOyB9Ci5sYi1jbG9zZSwgLmxiLW5hdiB7CiAgcG9zaXRpb246IGFic29sdXRlOyBiYWNrZ3JvdW5kOiByZ2JhKDI1NSwyNTUsMjU1LC4xKTsgYm9yZGVyOiAwOyBjb2xvcjogI2ZmZjsKICBjdXJzb3I6IHBvaW50ZXI7IGJvcmRlci1yYWRpdXM6IDUwJTsgdHJhbnNpdGlvbjogYmFja2dyb3VuZCAuMnM7Cn0KLmxiLWNsb3NlOmhvdmVyLCAubGItbmF2OmhvdmVyIHsgYmFja2dyb3VuZDogcmdiYSgyNTUsMjU1LDI1NSwuMjUpOyB9Ci5sYi1jbG9zZSB7IHRvcDogMjJweDsgcmlnaHQ6IDI2cHg7IHdpZHRoOiA0MnB4OyBoZWlnaHQ6IDQycHg7IGZvbnQtc2l6ZTogMjZweDsgbGluZS1oZWlnaHQ6IDE7IH0KLmxiLW5hdiB7IHRvcDogNTAlOyB0cmFuc2Zvcm06IHRyYW5zbGF0ZVkoLTUwJSk7IHdpZHRoOiA0OHB4OyBoZWlnaHQ6IDQ4cHg7IGZvbnQtc2l6ZTogMzJweDsgbGluZS1oZWlnaHQ6IDE7IH0KLmxiLXByZXYgeyBsZWZ0OiAyMHB4OyB9Ci5sYi1uZXh0IHsgcmlnaHQ6IDIwcHg7IH0KCkBtZWRpYSAobWF4LXdpZHRoOiA3NjBweCkgewogIC5uYXYtbGlua3MgeyBnYXA6IDE0cHg7IH0KICAubmF2LWxpbmtzID4gYTpub3QoLmJ0bi11cGxvYWQpIHsgZGlzcGxheTogbm9uZTsgfQogIC50aW1lbGluZTo6YmVmb3JlIHsgbGVmdDogMTZweDsgfQogIC5hbGJ1bSB7IGdyaWQtdGVtcGxhdGUtY29sdW1uczogMzJweCAxZnI7IGdhcDogMTJweDsgfQogIC5hbGJ1bSAucGhvdG8tY2FyZCwgLmFsYnVtOm50aC1jaGlsZChldmVuKSAucGhvdG8tY2FyZCB7IGdyaWQtY29sdW1uOiAyOyBncmlkLXJvdzogMTsgfQogIC5hbGJ1bSAuYWxidW0taW5mbywgLmFsYnVtOm50aC1jaGlsZChldmVuKSAuYWxidW0taW5mbyB7IGdyaWQtY29sdW1uOiAyOyBncmlkLXJvdzogMjsgdGV4dC1hbGlnbjogbGVmdDsgcGFkZGluZzogMDsgfQogIC5hbGJ1bSAubm9kZSwgLmFsYnVtOm50aC1jaGlsZChldmVuKSAubm9kZSB7IGdyaWQtY29sdW1uOiAxOyBncmlkLXJvdzogMTsganVzdGlmeS1zZWxmOiBjZW50ZXI7IG1hcmdpbi10b3A6IDMwcHg7IH0KICAuYWxidW0teWVhciB7IGZvbnQtc2l6ZTogMzRweDsgfQogIC5hYm91dC1pbm5lciB7IGdyaWQtdGVtcGxhdGUtY29sdW1uczogMWZyOyBnYXA6IDMwcHg7IH0KICAubGlnaHRib3ggeyBwYWRkaW5nOiA1MHB4IDE2cHg7IH0KICAubGItbmF2IHsgd2lkdGg6IDM4cHg7IGhlaWdodDogMzhweDsgZm9udC1zaXplOiAyNnB4OyB9CiAgLmxiLXByZXYgeyBsZWZ0OiA2cHg7IH0gLmxiLW5leHQgeyByaWdodDogNnB4OyB9Cn0K
+/* ============ 基础 ============ */
+:root {
+  --ink: #1f2328;
+  --ink-soft: #5b6470;
+  --paper: #faf7f2;
+  --paper-2: #fffdf9;
+  --red: #b8342c;
+  --red-dark: #8f241e;
+  --gold: #c99b5a;
+  --line: #e8e0d4;
+  --shadow: 0 12px 40px rgba(60, 40, 30, .10);
+  --font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --serif: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+.wrap { width: min(1100px, 92vw); margin: 0 auto; }
+.loading { text-align: center; color: var(--ink-soft); padding: 80px 0; }
+
+/* ============ 导航 ============ */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(250, 247, 242, .9);
+  backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .05em; }
+.brand-mark {
+  width: 32px; height: 32px; display: grid; place-items: center;
+  background: var(--red); color: #fff; border-radius: 8px;
+  font-family: var(--serif); font-size: 18px;
+}
+.brand-text { font-size: 17px; }
+.nav-links { display: flex; align-items: center; gap: 26px; font-size: 14px; }
+.nav-links > a:not(.btn-upload) { color: var(--ink-soft); transition: color .2s; }
+.nav-links > a:not(.btn-upload):hover { color: var(--red); }
+.btn-upload {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 15px; border-radius: 999px;
+  background: var(--red); color: #fff; font-weight: 600; font-size: 13px;
+  box-shadow: 0 4px 14px rgba(184, 52, 44, .28);
+  transition: transform .2s, background .2s;
+}
+.btn-upload:hover { background: var(--red-dark); transform: translateY(-1px); }
+
+/* ============ 主视觉 ============ */
+.hero { position: relative; overflow: hidden; padding: 90px 0 70px; text-align: center; }
+.hero-glow {
+  position: absolute; inset: -40% 20% auto; height: 500px;
+  background: radial-gradient(ellipse, rgba(201, 155, 90, .18), transparent 65%);
+  pointer-events: none;
+}
+.hero-inner { position: relative; }
+.hero-eyebrow { color: var(--gold); letter-spacing: .35em; font-size: 12px; margin: 0 0 18px; }
+.hero-title { font-family: var(--serif); font-size: clamp(38px, 7vw, 68px); margin: 0; letter-spacing: .06em; line-height: 1.2; }
+.hero-title span { color: var(--red); }
+.hero-sub { color: var(--ink-soft); margin: 18px 0 0; font-size: 15px; letter-spacing: .12em; }
+.hero-desc { color: var(--ink-soft); margin: 26px 0 0; font-size: 16px; }
+.scroll-cue { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 46px; color: var(--gold); font-size: 12px; letter-spacing: .1em; }
+.scroll-cue svg { animation: bob 1.8s ease-in-out infinite; }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+
+/* ============ 年份导航 ============ */
+.year-strip {
+  position: sticky; top: 66px; z-index: 40;
+  display: flex; gap: 8px; overflow-x: auto;
+  padding: 12px max(4vw, calc((100vw - 1100px)/2));
+  background: rgba(250, 247, 242, .95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: none;
+}
+.year-strip::-webkit-scrollbar { display: none; }
+.year-strip a {
+  flex: 0 0 auto; padding: 5px 14px; border-radius: 999px;
+  border: 1px solid var(--line); color: var(--ink-soft); font-size: 13px;
+  transition: all .2s;
+}
+.year-strip a:hover, .year-strip a.active { background: var(--red); border-color: var(--red); color: #fff; }
+
+/* ============ 时间线 ============ */
+.section-head { text-align: center; padding: 66px 0 34px; }
+.section-head h2 { font-family: var(--serif); font-size: 30px; margin: 0; letter-spacing: .1em; }
+.section-head p { color: var(--ink-soft); font-size: 14px; margin: 8px 0 0; }
+
+.timeline { position: relative; padding-bottom: 40px; }
+.timeline::before {
+  content: ""; position: absolute; left: 50%; top: 0; bottom: 0;
+  width: 2px; background: linear-gradient(var(--line), var(--gold), var(--line));
+  transform: translateX(-50%);
+}
+.album {
+  position: relative; display: grid; grid-template-columns: 1fr 60px 1fr;
+  align-items: center; margin-bottom: 46px;
+}
+.album .photo-card { grid-column: 1; }
+.album:nth-child(even) .photo-card { grid-column: 3; }
+.album .album-info { grid-column: 3; padding: 0 34px; }
+.album:nth-child(even) .album-info { grid-column: 1; text-align: right; padding: 0 34px 0 0; }
+.album .node {
+  grid-column: 2; grid-row: 1; justify-self: center; z-index: 2;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--paper); border: 3px solid var(--red);
+}
+
+.photo-card {
+  position: relative; border-radius: 14px; overflow: hidden; cursor: zoom-in;
+  background: #ddd; box-shadow: var(--shadow);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.photo-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(60,40,30,.18); }
+.photo-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; transition: transform .5s ease; }
+.photo-card:hover img { transform: scale(1.04); }
+.photo-card .count {
+  position: absolute; right: 12px; bottom: 12px;
+  background: rgba(0,0,0,.6); color: #fff; font-size: 11px;
+  padding: 3px 9px; border-radius: 999px;
+}
+.album-year { font-family: var(--serif); font-size: 46px; color: var(--red); line-height: 1; margin: 0; }
+.album-title { font-size: 16px; font-weight: 600; margin: 12px 0 6px; }
+.album-meta { color: var(--gold); font-size: 12px; }
+.album-note {
+  color: var(--ink-soft); font-size: 14px; margin: 16px 0 0; line-height: 1.7;
+  padding: 12px 16px; background: rgba(201,155,90,.08);
+  border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0;
+}
+.note-label {
+  display: block; font-size: 11px; letter-spacing: .12em;
+  color: var(--gold); font-weight: 600; margin-bottom: 4px;
+}
+.album:nth-child(even) .album-note { border-left: 0; border-right: 3px solid var(--gold); border-radius: 8px 0 0 8px; }
+
+/* ============ 关于 ============ */
+.about { background: var(--paper-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 40px; padding: 70px 0; }
+.about-inner { display: grid; grid-template-columns: 1.4fr 1fr; gap: 60px; align-items: center; }
+.about-eyebrow { color: var(--gold); letter-spacing: .3em; font-size: 11px; margin: 0 0 10px; }
+.about h2 { font-family: var(--serif); font-size: 28px; margin: 0 0 18px; }
+.about-text { color: var(--ink-soft); font-size: 15px; margin: 0 0 12px; }
+.about-card { display: flex; gap: 22px; justify-content: center; }
+.stat { text-align: center; }
+.stat strong { display: block; font-family: var(--serif); font-size: 38px; color: var(--red); line-height: 1; }
+.stat span { font-size: 12px; color: var(--ink-soft); }
+
+.site-footer { text-align: center; padding: 36px 0; font-size: 13px; color: var(--ink-soft); }
+.site-footer .wrap { display: flex; justify-content: space-between; align-items: center; }
+.site-footer a { color: var(--gold); }
+
+/* ============ 灯箱 ============ */
+.lightbox {
+  position: fixed; inset: 0; z-index: 100; background: rgba(18,16,14,.94);
+  display: none; align-items: center; justify-content: center; padding: 60px 80px;
+}
+.lightbox.open { display: flex; }
+.lightbox figure { margin: 0; max-width: 92vw; text-align: center; }
+.lightbox img { max-width: 100%; max-height: 78vh; object-fit: contain; border-radius: 6px; }
+.lightbox figcaption { color: #e8e0d4; font-size: 14px; margin-top: 16px; letter-spacing: .05em; }
+.lb-close, .lb-nav {
+  position: absolute; background: rgba(255,255,255,.1); border: 0; color: #fff;
+  cursor: pointer; border-radius: 50%; transition: background .2s;
+}
+.lb-close:hover, .lb-nav:hover { background: rgba(255,255,255,.25); }
+.lb-close { top: 22px; right: 26px; width: 42px; height: 42px; font-size: 26px; line-height: 1; }
+.lb-nav { top: 50%; transform: translateY(-50%); width: 48px; height: 48px; font-size: 32px; line-height: 1; }
+.lb-prev { left: 20px; }
+.lb-next { right: 20px; }
+
+@media (max-width: 760px) {
+  .nav-links { gap: 14px; }
+  .nav-links > a:not(.btn-upload) { display: none; }
+  .timeline::before { left: 16px; }
+  .album { grid-template-columns: 32px 1fr; gap: 12px; }
+  .album .photo-card, .album:nth-child(even) .photo-card { grid-column: 2; grid-row: 1; }
+  .album .album-info, .album:nth-child(even) .album-info { grid-column: 2; grid-row: 2; text-align: left; padding: 0; }
+  .album .node, .album:nth-child(even) .node { grid-column: 1; grid-row: 1; justify-self: center; margin-top: 30px; }
+  .album-year { font-size: 34px; }
+  .about-inner { grid-template-columns: 1fr; gap: 30px; }
+  .lightbox { padding: 50px 16px; }
+  .lb-nav { width: 38px; height: 38px; font-size: 26px; }
+  .lb-prev { left: 6px; } .lb-next { right: 6px; }
+}
