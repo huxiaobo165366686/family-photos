@@ -3,100 +3,107 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>我们家的年 · 全家福相册</title>
-  <meta name="description" content="扈小波 · 谢四燕 · 扈愈一家，一年一张全家福，记录团圆的模样。" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <title>我们家的年 · 扈小波 谢四燕 扈愈</title>
+  <meta name="description" content="一条时间的河，从二〇一一到二〇二五，记录扈小波、谢四燕与扈愈一家每一年的合影。" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- 顶部导航 -->
-  <header class="site-header" id="top">
-    <div class="wrap nav-inner">
-      <a class="brand" href="#top">
-        <span class="brand-mark">家</span>
-        <span class="brand-text">我们家的年</span>
-      </a>
-      <nav class="nav-links">
-        <a href="#timeline">时光轴</a>
-        <a href="#about">关于</a>
-        <a class="btn-upload" href="upload.html">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-          上传新的一年
+  <!-- 顶部 -->
+  <header class="bar" id="top">
+    <div class="wrap bar-in">
+      <a class="logo" href="#top"><span class="logo-dot"></span>我们家的年</a>
+      <nav class="nav">
+        <a href="#line">时间轴</a>
+        <a href="#people">一家人</a>
+        <a class="nav-add" href="upload.html">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          添一年
         </a>
       </nav>
     </div>
   </header>
 
-  <!-- 主视觉 -->
-  <section class="hero">
-    <div class="hero-glow"></div>
-    <div class="wrap hero-inner">
-      <p class="hero-eyebrow"> FAMILY · ALBUM </p>
-      <h1 class="hero-title">一年一张<span>全家福</span></h1>
-      <p class="hero-sub" id="heroSub">扈小波 · 谢四燕 · 扈愈一家</p>
-      <p class="hero-desc">从 2011 到 <span id="heroLatestYear">2025</span>，<br />把每一年的团圆，好好收藏。</p>
-      <a class="scroll-cue" href="#timeline">
-        <span>向下翻看我们的故事</span>
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="4" x2="12" y2="18"/><polyline points="6 12 12 18 18 12"/></svg>
-      </a>
+  <!-- 序：时间坐标 -->
+  <section class="prologue">
+    <div class="wrap pro-in">
+      <p class="pro-kicker">A TIMELINE OF US · 家庭时光档案</p>
+      <h1 class="pro-title">我们家的<span>年</span></h1>
+      <p class="pro-desc" id="proDesc">一年，一张照片。时间向前，我们在画面里慢慢变。</p>
+
+      <div class="clock-row">
+        <div class="clock-span">
+          <span class="ck-label">时间跨度</span>
+          <span class="ck-value"><b id="spanYears">—</b> 年</span>
+          <span class="ck-sub" id="spanRange">2011 — 2025</span>
+        </div>
+        <div class="clock-divider"></div>
+        <div class="clock-span">
+          <span class="ck-label">已珍藏</span>
+          <span class="ck-value"><b id="spanPhotos">—</b> 帧</span>
+          <span class="ck-sub">家人的合影</span>
+        </div>
+        <div class="clock-divider"></div>
+        <div class="clock-span clock-live">
+          <span class="ck-label">此刻</span>
+          <span class="ck-value mono" id="liveClock">--:--:--</span>
+          <span class="ck-sub" id="liveDate">—</span>
+        </div>
+      </div>
+
+      <div class="ticks" id="ticks"></div>
+      <a class="pro-go" href="#line">沿着时间往下走 <span>↓</span></a>
     </div>
   </section>
 
-  <!-- 年份导航 -->
-  <div class="year-strip" id="yearStrip"></div>
-
-  <!-- 时间线相册 -->
-  <main class="wrap" id="timeline">
-    <div class="section-head">
-      <h2>时光轴</h2>
-      <p>点开任意一张，看看那年我们的样子</p>
-    </div>
-    <div class="timeline" id="albumList">
-      <div class="loading">正在翻开相册…</div>
-    </div>
-  </main>
-
-  <!-- 关于 -->
-  <section class="about" id="about">
-    <div class="wrap about-inner">
-      <div>
-        <p class="about-eyebrow">ABOUT</p>
-        <h2>关于这个相册</h2>
-        <p class="about-text">
-          这里存放着我们家每年的除夕全家福。照片按年份排列，从最早的一张开始，
-          一年一年，记录着日子和孩子长大的样子。
-        </p>
-        <p class="about-text">
-          新的一年，点右上角「上传新的一年」，输入上传密钥，就能把新的合照加进来。
-        </p>
-      </div>
-      <div class="about-card">
-        <div class="stat"><strong id="statYears">—</strong><span>个年头</span></div>
-        <div class="stat"><strong id="statPhotos">—</strong><span>张合照</span></div>
-        <div class="stat"><strong id="statSpan">—</strong><span>年跨度</span></div>
-      </div>
-    </div>
-  </section>
-
-  <footer class="site-footer">
+  <!-- 一家人 -->
+  <section class="people" id="people">
     <div class="wrap">
-      <p>扈小波 · 谢四燕 · 扈愈一家 &nbsp;·&nbsp; 愿岁岁平安，年年团圆</p>
-      <a href="#top">回到顶部 ↑</a>
+      <div class="band-head">
+        <span class="band-index">01</span>
+        <div><h2>一家人</h2><p>出生成于不同的年份，在同一条时间线上相遇。</p></div>
+      </div>
+      <div class="people-grid" id="peopleGrid"></div>
+    </div>
+  </section>
+
+  <!-- 时间轴 -->
+  <section class="line-sec" id="line">
+    <div class="wrap">
+      <div class="band-head">
+        <span class="band-index">02</span>
+        <div><h2>时间轴</h2><p>每一个节点，都是那年除夕按下的快门。</p></div>
+      </div>
+      <div class="timeline" id="timeline">
+        <p class="loading">正在沿时间回溯…</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 尾声 -->
+  <footer class="end">
+    <div class="wrap end-in">
+      <p class="end-cn">时间还在往前，故事未完待续</p>
+      <p class="end-sub">下一次快门，留给下一年。</p>
+      <a href="upload.html">为新年留一张合影 <span>→</span></a>
+      <div class="end-meta"><span id="footSpan">—</span><span>·</span><span>扈小波 谢四燕 扈愈 一家</span></div>
     </div>
   </footer>
 
   <!-- 灯箱 -->
   <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lb-close" id="lbClose" aria-label="关闭">×</button>
-    <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一张">‹</button>
+    <button class="lb-x" id="lbClose" aria-label="关闭">×</button>
+    <button class="lb-a lb-prev" id="lbPrev" aria-label="上一张">‹</button>
     <figure>
-      <img id="lbImg" src="" alt="" />
-      <figcaption id="lbCap"></figcaption>
+      <div class="lb-photo"><img id="lbImg" src="" alt="" /></div>
+      <figcaption>
+        <span class="lb-year" id="lbYear"></span>
+        <span class="lb-cap" id="lbCap"></span>
+      </figcaption>
+      <span class="lb-count mono" id="lbCount"></span>
     </figure>
-    <button class="lb-nav lb-next" id="lbNext" aria-label="下一张">›</button>
+    <button class="lb-a lb-next" id="lbNext" aria-label="下一张">›</button>
   </div>
 
-  <!-- 内嵌照片数据（文本形式，兼容 GitHub 文件 API） -->
   <script src="data/inline/2011.js"></script>
   <script src="data/inline/2013.js"></script>
   <script src="data/inline/2018.js"></script>
