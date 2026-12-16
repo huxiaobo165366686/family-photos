@@ -111,15 +111,9 @@
             '<img src="' + resolveSrc(p) + '" alt="' + esc(a.title || '') + '" loading="lazy" />' +
             (photos.length > 1 ? '<span class="badge">' + (i + 1) + '/' + photos.length + '</span>' : '') +
           '</div>' +
-          '<div class="cap-view' + (cap ? '' : ' empty') + '" title="点击写说明">' +
-            '<span class="cap-text">' + esc(cap) + '</span>' +
-            '<span class="cap-pen">✎</span>' +
-          '</div>' +
-          '<div class="cap-edit">' +
+          '<div class="cap-field">' +
             '<input class="cap-in" type="text" value="' + esc(cap) + '" placeholder="这张照片说明（可不填）" />' +
-            '<button class="cap-save" type="button">保存</button>' +
-            '<button class="cap-cancel" type="button">取消</button>' +
-            '<span class="cap-msg"></span>' +
+            '<span class="field-state"></span>' +
           '</div>' +
         '</div>';
       }).join('');
@@ -135,12 +129,9 @@
           '</div>' +
           '<h4 class="node-title">' + esc(a.title || (a.year + ' 年全家福')) + '</h4>' +
           '<div class="shots">' + shots + '</div>' +
-          '<div class="yearnote' + (yearNote ? '' : ' empty') + '" data-id="' + esc(a.id || a.year) + '" title="点击写备注">' +
-            '<div class="yn-view"><span class="yn-text">' + esc(yearNote) + '</span><span class="cap-pen">✎</span></div>' +
-            '<div class="yn-edit">' +
-              '<textarea class="yn-in" placeholder="这一年的备注（可不填）">' + esc(yearNote) + '</textarea>' +
-              '<div class="yn-actions"><button class="yn-save" type="button">保存</button><button class="yn-cancel" type="button">取消</button><span class="cap-msg"></span></div>' +
-            '</div>' +
+          '<div class="yearnote" data-id="' + esc(a.id || a.year) + '">' +
+            '<textarea class="yn-in" placeholder="这一年的备注（可不填）">' + esc(yearNote) + '</textarea>' +
+            '<span class="field-state"></span>' +
           '</div>' +
           '<div class="ages"><span class="age-label">那年</span>' + agesHtml + '</div>' +
         '</article>';
@@ -151,33 +142,12 @@
     Array.prototype.forEach.call(document.querySelectorAll('.shot-photo'), function (el) {
       el.addEventListener('click', function () { open(parseInt(el.dataset.index, 10)); });
     });
-    Array.prototype.forEach.call(document.querySelectorAll('.cap-view'), function (v) {
-      v.addEventListener('click', function () {
-        var shot = v.parentNode;
-        shot.classList.add('editing');
-        shot.querySelector('.cap-in').focus();
-      });
-    });
-    Array.prototype.forEach.call(document.querySelectorAll('.cap-cancel'), function (btn) {
-      btn.addEventListener('click', function () { btn.closest('.shot').classList.remove('editing'); });
-    });
-    Array.prototype.forEach.call(document.querySelectorAll('.cap-save'), function (btn) {
-      btn.addEventListener('click', function () { saveCaption(btn); });
-    });
+    // 输入即自动保存（停止输入 0.8 秒后写入，失焦也立即写入）
     Array.prototype.forEach.call(document.querySelectorAll('.cap-in'), function (inp) {
-      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') saveCaption(inp.parentNode.querySelector('.cap-save')); });
+      bindAutoSave(inp, function (v) { return saveCaptionValue(inp, v); });
     });
-    // 年度备注
-    Array.prototype.forEach.call(document.querySelectorAll('.yn-view'), function (v) {
-      v.addEventListener('click', function () {
-        var box = v.parentNode; box.classList.add('editing'); box.querySelector('.yn-in').focus();
-      });
-    });
-    Array.prototype.forEach.call(document.querySelectorAll('.yn-cancel'), function (btn) {
-      btn.addEventListener('click', function () { btn.closest('.yearnote').classList.remove('editing'); });
-    });
-    Array.prototype.forEach.call(document.querySelectorAll('.yn-save'), function (btn) {
-      btn.addEventListener('click', function () { saveYearNote(btn); });
+    Array.prototype.forEach.call(document.querySelectorAll('.yn-in'), function (inp) {
+      bindAutoSave(inp, function (v) { return saveYearNoteValue(inp, v); });
     });
   }
 
@@ -202,53 +172,56 @@
   }
   function repoBase() { return '/repos/' + cfg().owner + '/' + cfg().repo; }
 
-  function saveCaption(btn) {
-    var shot = btn.closest('.shot');
-    var id = shot.dataset.id, idx = parseInt(shot.dataset.i, 10);
-    var text = shot.querySelector('.cap-in').value.trim();
-    var msg = shot.querySelector('.cap-msg');
-    var tk = token();
-    if (!tk) { openKey(); msg.textContent = '请先填密钥'; msg.className = 'cap-msg err'; return; }
-    if (cfg().owner === 'YOUR_GITHUB_USERNAME') { msg.textContent = '配置错误'; msg.className = 'cap-msg err'; return; }
-
-    btn.disabled = true; msg.textContent = '保存中…'; msg.className = 'cap-msg';
-    var path = 'data/albums.json';
-    ghApi(repoBase() + '/contents/' + path + '?ref=' + (cfg().branch || 'main'))
-      .then(function (fileObj) {
-        var data = JSON.parse(decodeURIComponent(escape(atob(fileObj.content.replace(/\s/g, '')))));
-        var found = null;
-        data.albums.forEach(function (a) { if (String(a.id || a.year) === String(id)) found = a; });
-        if (!found) throw new Error('没找到这张照片所属的相册');
-        if (!found.captions) found.captions = (found.photos || []).map(function () { return ''; });
-        while (found.captions.length <= idx) found.captions.push('');
-        found.captions[idx] = text;
-        return ghApi(repoBase() + '/contents/' + path, {
-          method: 'PUT',
-          body: { message: '更新照片说明：' + id + ' #' + (idx + 1),
-                  content: b64(JSON.stringify(data, null, 2)),
-                  sha: fileObj.sha, branch: cfg().branch || 'main' }
-        });
-      })
-      .then(function () {
-        // 更新可见文字并退出编辑
-        var view = shot.querySelector('.cap-view');
-        view.querySelector('.cap-text').textContent = text;
-        view.classList.toggle('empty', !text);
-        shot.classList.remove('editing');
-        // 同步到本地数据
-        state.data.albums.forEach(function (a) {
-          if (String(a.id || a.year) === String(id)) {
-            if (!a.captions) a.captions = [];
-            while (a.captions.length <= idx) a.captions.push('');
-            a.captions[idx] = text;
+  // 自动保存：输入框状态提示
+  function setState(inp, text, isErr) {
+    var st = inp.parentNode.querySelector('.field-state');
+    if (!st) return;
+    st.textContent = text || '';
+    st.className = 'field-state' + (isErr ? ' err' : '');
+    if (text && !isErr) setTimeout(function () { st.textContent = ''; }, 1800);
+  }
+  function bindAutoSave(inp, saver) {
+    var orig = inp.value;
+    var timer = null;
+    function commit() {
+      clearTimeout(timer);
+      var v = inp.value.trim();
+      if (v === orig) return;
+      if (!token()) { openKey(); setState(inp, '请先填密钥', true); return; }
+      setState(inp, '保存中…');
+      saver(v).then(function () {
+        orig = v; setState(inp, '已保存 ✓');
+        // 更新灯箱标题
+        if (inp.classList.contains('cap-in')) {
+          var idx = parseInt(inp.closest('.shot').querySelector('.shot-photo').dataset.index, 10);
+          if (state.flat[idx]) {
+            var a = state.data.albums.filter(function (x) { return String(x.id || x.year) === inp.closest('.shot').dataset.id; })[0];
+            if (a) state.flat[idx].cap = (a.title || '') + (a.datetime ? '　' + fmtStamp(a.datetime) : '') + (v ? '　' + v : '');
           }
-        });
-        setTimeout(function () { msg.textContent = ''; }, 2500);
-      })
-      .catch(function (e) {
-        msg.textContent = '失败：' + e.message; msg.className = 'cap-msg err';
-      })
-      .finally(function () { btn.disabled = false; });
+        }
+      }).catch(function (e) { setState(inp, '失败：' + e.message, true); });
+    }
+    inp.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(commit, 900); });
+    inp.addEventListener('blur', commit);
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && inp.tagName === 'INPUT') { e.preventDefault(); commit(); } });
+  }
+
+  function saveCaptionValue(inp, text) {
+    var shot = inp.closest('.shot');
+    var id = shot.dataset.id, idx = parseInt(shot.dataset.i, 10);
+    return writeAlbum(id, '更新照片说明：' + id + ' #' + (idx + 1), function (a) {
+      if (!a.captions) a.captions = (a.photos || []).map(function () { return ''; });
+      while (a.captions.length <= idx) a.captions.push('');
+      a.captions[idx] = text;
+    }).then(function () {
+      state.data.albums.forEach(function (a) {
+        if (String(a.id || a.year) === String(id)) {
+          if (!a.captions) a.captions = [];
+          while (a.captions.length <= idx) a.captions.push('');
+          a.captions[idx] = text;
+        }
+      });
+    });
   }
 
   // 读取 albums.json，交给 mutate 修改后写回
@@ -269,24 +242,12 @@
       });
   }
 
-  function saveYearNote(btn) {
-    var box = btn.closest('.yearnote');
-    var id = box.dataset.id;
-    var text = box.querySelector('.yn-in').value.trim();
-    var msg = box.querySelector('.cap-msg');
-    if (!token()) { openKey(); msg.textContent = '请先填密钥'; msg.className = 'cap-msg err'; return; }
-    btn.disabled = true; msg.textContent = '保存中…'; msg.className = 'cap-msg';
-    writeAlbum(id, '更新年度备注：' + id, function (a) { a.note = text; })
+  function saveYearNoteValue(inp, text) {
+    var id = inp.closest('.yearnote').dataset.id;
+    return writeAlbum(id, '更新年度备注：' + id, function (a) { a.note = text; })
       .then(function () {
-        var view = box.querySelector('.yn-view');
-        view.querySelector('.yn-text').textContent = text;
-        box.classList.toggle('empty', !text);
-        box.classList.remove('editing');
         state.data.albums.forEach(function (a) { if (String(a.id || a.year) === String(id)) a.note = text; });
-        setTimeout(function () { msg.textContent = ''; }, 2500);
-      })
-      .catch(function (e) { msg.textContent = '失败：' + e.message; msg.className = 'cap-msg err'; })
-      .finally(function () { btn.disabled = false; });
+      });
   }
 
   /* ---------- 灯箱 ---------- */
