@@ -31,7 +31,7 @@
 2. Token name 随意（如"家庭相册"），Expiration 建议 1 年
 3. Repository access → Only select repositories → 勾选本仓库
 4. Permissions → **Contents: Read and write**
-5. Generate token，复制 `github_pat_...`
+5. Generate token，复制令牌（常见以 `github_pat_`、`ghp_`、`gho_` 等开头，都可用）
 
 **在网站上填**：首页右上角「密钥」按钮，或上传页的令牌框。填过一次就记住了。
 
