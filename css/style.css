@@ -53,10 +53,15 @@ img{display:block;width:100%}
 .cap-ages{font-size:11px;color:var(--ink-3);margin-top:5px}
 .cap-ages b{color:var(--ink-2);font-weight:400}
 .cap-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:9px}
-.cap-fields input,.cap-fields textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:4px;padding:8px 11px;font-size:12px;color:var(--ink-2);font-family:var(--sans);resize:vertical}
+.cap-fields input,.cap-fields textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:4px;padding:8px 11px;font-size:12px;color:var(--ink-2);font-family:var(--sans);resize:vertical;transition:.2s}
 .cap-fields textarea{min-height:36px}
 .cap-fields input:focus,.cap-fields textarea:focus{outline:none;border-color:var(--seal)}
 .cap-fields input::placeholder,.cap-fields textarea::placeholder{color:#b4ab9c}
+/* 已写字的：像时间地点一样是纯文字，点一下才出框 */
+.cap-fields .filled{border-color:transparent;background:transparent;padding:3px 2px}
+.cap-fields .filled:focus{border-color:var(--line);background:#fff;padding:8px 11px}
+.cap-fields textarea.filled{height:auto;min-height:0;overflow:hidden}
+.cap-fields textarea.filled:focus{min-height:60px;overflow:auto}
 .field-state{font-size:10px;color:#3d8a5a;min-width:40px}
 .field-state.err{color:var(--seal)}
 
