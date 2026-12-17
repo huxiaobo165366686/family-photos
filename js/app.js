@@ -8,8 +8,12 @@
   function pad(n){return n<10?'0'+n:''+n}
   function cfg(){return window.SITE_CONFIG||{}}
   function nowClock(){
-    var el=document.getElementById('nowClock');if(!el)return;
-    function tick(){var d=new Date();el.textContent=d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())}
+    var els=[document.getElementById('spClock'),document.getElementById('nowClock')].filter(Boolean);
+    if(!els.length)return;
+    function tick(){
+      var d=new Date(),s=d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+      els.forEach(function(e){e.textContent=s});
+    }
     tick();setInterval(tick,1000);
   }
   function token(){return (localStorage.getItem(TOKEN_KEY)||'').trim()}
