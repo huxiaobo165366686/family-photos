@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>我们的时间</title>
   <meta name="description" content="一年一张全家福，和一些值得记下的日子。" />
-  <link rel="stylesheet" href="css/style.css?v=1797520886" />
+  <link rel="stylesheet" href="css/style.css?v=1797521446" />
   <style>
     body{
       background-color:#fafbfc !important;
@@ -13,37 +13,15 @@
       background-size:4px 4px !important;
     }
   </style>
-  <style id="bookStyle">
-    /* 真实卷页翻书：固定时长、不可中断 */
-    .grow-stage{perspective:2000px !important;perspective-origin:50% 50% !important;overflow:visible}
-    .grow-stage .big.book{transform:none !important;animation:none !important;position:relative}
-    .book-under,.face img{display:block;width:100%;max-height:420px;object-fit:contain;margin:0 auto}
-    .book-under{position:relative;z-index:1}
-    /* 被翻的纸张：绕左书脊旋转，正反面分离 */
-    .book-page{position:absolute;inset:0;z-index:3;transform-origin:0% 50%;transform-style:preserve-3d;
-      animation:bookturn 1.15s cubic-bezier(.58,.02,.3,1) forwards;will-change:transform}
-    .face{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden;background:var(--bg)}
-    .face.front{transform:rotateY(0deg);box-shadow:0 6px 18px rgba(0,0,0,.12)}
-    .face.back{transform:rotateY(180deg)}
-    /* 背面：镜像内容淡化，隐约透出正面墨迹 */
-    .face.back img{filter:grayscale(.3) contrast(.8) brightness(1.06);opacity:.55}
-    .face.back::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
-      background:linear-gradient(90deg,rgba(247,245,239,.86),rgba(247,245,239,.6))}
-    /* 折线附近渐变高光：表现纸张弯曲 */
-    .face.front::after{content:"";position:absolute;inset:0;pointer-events:none;
-      background:linear-gradient(90deg,rgba(0,0,0,.10) 0%,rgba(255,255,255,.62) 5%,rgba(255,255,255,.12) 15%,transparent 30%)}
-    .face.back::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
-      background:linear-gradient(90deg,transparent 70%,rgba(255,255,255,.5) 95%,rgba(0,0,0,.1) 100%)}
-    /* 月牙形动态阴影：卷页与底层之间 */
-    .book-shadow{position:absolute;top:3%;bottom:3%;left:0;width:62%;z-index:2;pointer-events:none;
-      background:radial-gradient(ellipse at 0% 50%,rgba(20,15,10,.42),rgba(20,15,10,.1) 48%,transparent 72%);
-      animation:moonshadow 1.15s cubic-bezier(.58,.02,.3,1) forwards}
-    @keyframes bookturn{0%{transform:rotateY(0deg)}100%{transform:rotateY(-178deg)}}
-    @keyframes moonshadow{
-      0%{opacity:0;transform:translateX(0) scaleX(.12)}
-      28%{opacity:1;transform:translateX(7%) scaleX(.9)}
-      70%{opacity:.8;transform:translateX(2%) scaleX(1)}
-      100%{opacity:0;transform:translateX(-12%) scaleX(.45)}
+  <style id="transitionStyle">
+    /* 柔和交叉淡化：新照片缓缓淡入 + 轻微缩放，眼睛看着舒服 */
+    .grow-stage .big.soft{position:relative;transform:none !important;animation:none !important}
+    .soft .soft-under,.soft .soft-in{width:100%;max-height:420px;object-fit:contain;display:block;margin:0 auto}
+    .soft .soft-under{position:relative;z-index:1}
+    .soft .soft-in{position:absolute;inset:0;z-index:2;animation:softIn 1.5s ease-in-out both}
+    @keyframes softIn{
+      0%{opacity:0;transform:scale(1.035)}
+      100%{opacity:1;transform:scale(1)}
     }
   </style>
 </head>
@@ -141,6 +119,6 @@
       </div>
     </div>
   </div>
-  <script src="js/app.js?v=1797520886"></script>
+  <script src="js/app.js?v=1797521446"></script>
 </body>
 </html>
