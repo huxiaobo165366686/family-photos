@@ -135,3 +135,7 @@ img{display:block;width:100%}
 .cap-ages{color:var(--ink-2)}
 .cap-date,.cap-place{color:var(--ink-2)}
 .intro p{color:var(--ink-2)}
+
+/* 照片之后的此刻 */
+.now-bar{max-width:1280px;margin:6px auto 0;padding:14px 5vw;display:flex;align-items:center;justify-content:center;gap:12px;border-top:1px solid var(--line);color:var(--ink-2);font-size:12px}
+.now-bar .mono{color:var(--seal);font-size:14px}
