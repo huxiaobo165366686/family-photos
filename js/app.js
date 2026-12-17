@@ -189,7 +189,11 @@
         // 卷起来：新照片在底层，旧照片被卷轴从右往左卷走
         stage.innerHTML='<div class="big book" id="growBig">'+
           '<img class="book-under" src="'+src+'" alt="'+a.year+'" />'+
-          '<div class="book-page"><img src="'+state.prevGrowSrc+'" alt="" /></div>'+
+          '<div class="book-shadow"></div>'+
+          '<div class="book-page">'+
+            '<div class="face front"><img src="'+state.prevGrowSrc+'" alt="" /></div>'+
+            '<div class="face back"><img src="'+state.prevGrowSrc+'" alt="" /></div>'+
+          '</div>'+
           '<span class="lbl">'+a.year+'　'+ages+'</span></div>';
       }else{
         stage.innerHTML='<div class="big" id="growBig"><img src="'+src+'" alt="'+a.year+'" /><span class="lbl">'+a.year+'　'+ages+'</span></div>';
