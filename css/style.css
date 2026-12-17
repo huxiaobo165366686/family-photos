@@ -157,7 +157,8 @@ img{display:block;width:100%}
 .vow-in p:first-of-type{margin-top:12px}
 @media(max-width:700px){.vow{padding:20px 6vw 26px}.vow-in p{font-size:14px;line-height:1.85}}
 
-.vow-sign{display:block;margin-top:16px;font-family:var(--serif);font-size:14px;color:var(--seal);letter-spacing:.18em}
+.vow-sign{display:block;margin-top:18px;font-family:var(--serif);font-size:14px;color:var(--seal);letter-spacing:.12em;text-align:right;line-height:1.9}
+.vow-date{font-size:12px;color:var(--ink-3)}
 
 /* 时间戳与寄语之间的分割线 */
 .divider{height:1px;width:100%;margin:14px 0 4px;background:var(--line)}
