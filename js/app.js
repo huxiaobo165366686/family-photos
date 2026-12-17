@@ -184,8 +184,19 @@
       var a=list[state.growIdx%list.length];
       var mem=state.data.members||[],photoDate=(a.datetime||'').slice(0,10);
       var ages=mem.map(function(m){var g=ageAt(m.birthDate,photoDate);if(g==null)g=a.year-m.birthYear;if(g<0)return null;return esc(m.name)+' '+g+'岁'}).filter(Boolean).join(' · ');
-      stage.innerHTML='<div class="big'+(state.autoFlip?' flip':'')+'" id="growBig"><img src="'+resolveSrc(a.cover)+'" alt="'+a.year+'" /><span class="lbl">'+a.year+'　'+ages+'</span></div>';
+      var src=resolveSrc(a.cover);
+      if(state.autoFlip && state.prevGrowSrc && state.prevGrowSrc!==src){
+        // 卷起来：新照片在底层，旧照片被卷轴从右往左卷走
+        stage.innerHTML='<div class="big roll" id="growBig">'+
+          '<img class="roll-under" src="'+src+'" alt="'+a.year+'" />'+
+          '<div class="roll-curtain"><img src="'+state.prevGrowSrc+'" alt="" /></div>'+
+          '<span class="roll-bar"></span>'+
+          '<span class="lbl">'+a.year+'　'+ages+'</span></div>';
+      }else{
+        stage.innerHTML='<div class="big" id="growBig"><img src="'+src+'" alt="'+a.year+'" /><span class="lbl">'+a.year+'　'+ages+'</span></div>';
+      }
       document.getElementById('growBig').addEventListener('click',function(){showGrowPhoto(a)});
+      state.prevGrowSrc=src;
       state.autoFlip=false;
     }
     // 播放条：每个年份只显示一次，点击跳到该年第一张
