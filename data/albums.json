@@ -4,6 +4,23 @@
   "subtitle": "时间向前，我们在一张张照片里慢慢长大",
   "albums": [
     {
+      "id": "e2026-award-1797477159118",
+      "type": "event",
+      "tag": "荣誉",
+      "year": 2026,
+      "title": "2026年12月 一诊考试获奖",
+      "datetime": "2026-12-17 11:11:00",
+      "place": "泸州高中",
+      "note": "泸州高三一诊考试全班第一，实验班年级第六名。",
+      "cover": "photos/2026/family-2026-2.inline.jpg",
+      "photos": [
+        "photos/2026/family-2026-2.inline.jpg"
+      ],
+      "captions": [
+        "泸州高三一诊考试全班第一，实验班年级第六名。"
+      ]
+    },
+    {
       "id": "e2026-1797469707791",
       "type": "event",
       "tag": "回泸州",
