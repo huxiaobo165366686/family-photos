@@ -36,7 +36,7 @@
   function render(){
     var data=state.data;
     document.getElementById('introSub').textContent=data.subtitle||'';
-    document.title=(data.siteTitle||'我们家的年')+' · '+(data.familyName||'');
+    document.title=(data.siteTitle||'我们的时间')+' · '+(data.familyName||'');
     compactInfo(data);
     var list=data.albums.slice().sort(function(a,b){return (b.datetime||b.year+'').localeCompare(a.datetime||a.year+'')});
     if(state.filter&&state.filter!=='all')list=list.filter(function(a){return (a.type||'annual')===state.filter});
