@@ -216,6 +216,23 @@
       "captions": [
         ""
       ]
+    },
+    {
+      "id": "y2008-promise",
+      "type": "event",
+      "tag": "承诺",
+      "year": 2008,
+      "title": "我们的承诺",
+      "datetime": "2008-01-01 00:00:00",
+      "place": "",
+      "note": "一生相亲相爱，团结扶持，无论顺境逆境，都不松开彼此的手。",
+      "cover": "photos/2008/promise-2008.inline.jpg",
+      "photos": [
+        "photos/2008/promise-2008.inline.jpg"
+      ],
+      "captions": [
+        "一生相亲相爱，团结扶持，无论顺境逆境，都不松开彼此的手。"
+      ]
     }
   ],
   "members": [
