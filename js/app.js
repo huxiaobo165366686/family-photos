@@ -183,7 +183,10 @@
       stage.innerHTML='<div class="big" id="growBig"><img src="'+resolveSrc(a.cover)+'" alt="'+a.year+'" /><span class="lbl">'+a.year+'　'+ages+'</span></div>';
       document.getElementById('growBig').addEventListener('click',function(){showGrowPhoto(a)});
     }
-    strip.innerHTML=list.map(function(a,i){return '<button data-g="'+i+'" class="'+(i===state.growIdx%list.length?'on':'')+'">'+a.year+(a.type==='event'?' · '+esc(a.tag||'特别'):'')+'</button>'}).join('');
+    // 播放条：每个年份只显示一次，点击跳到该年第一张
+    var curYear=list[state.growIdx%list.length].year,seen={},years=[];
+    list.forEach(function(a,i){if(!seen[a.year]){seen[a.year]=i;years.push({year:a.year,i:i})}});
+    strip.innerHTML=years.map(function(y){return '<button data-g="'+y.i+'" class="'+(y.year===curYear?'on':'')+'">'+y.year+'</button>'}).join('');
     Array.prototype.forEach.call(strip.querySelectorAll('button'),function(b){b.addEventListener('click',function(){state.growIdx=+b.dataset.g;drawGrow()})});
   }
   function showGrowPhoto(a){var idx=-1;state.flat.forEach(function(it,i){if(it.src===resolveSrc(a.cover))idx=i});if(idx>=0)open(idx)}
