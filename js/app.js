@@ -67,7 +67,7 @@
       var caps=a.captions||[],start=flat.length;
       photos.forEach(function(p){flat.push({src:resolveSrc(p),year:a.year,text:(a.title||'')+(a.note?'　'+a.note:'')})});
       var photoDate=(a.datetime||'').slice(0,10);
-      var ages=mem.map(function(m){var g=ageAt(m.birthDate,photoDate);if(g==null)g=a.year-m.birthYear;return '<b>'+g+'岁</b> '+esc(m.name)}).join('　·　');
+      var ages=mem.map(function(m){var g=ageAt(m.birthDate,photoDate);if(g==null)g=a.year-m.birthYear;if(g<0)return null;return '<b>'+g+'岁</b> '+esc(m.name)}).filter(Boolean).join('　·　');
       return '<article class="item card" id="y'+a.year+'">'+
         '<div class="card-head">'+
           '<span class="cap-year">'+a.year+'</span>'+
@@ -183,7 +183,7 @@
     }else{
       var a=list[state.growIdx%list.length];
       var mem=state.data.members||[],photoDate=(a.datetime||'').slice(0,10);
-      var ages=mem.map(function(m){var g=ageAt(m.birthDate,photoDate);if(g==null)g=a.year-m.birthYear;return esc(m.name)+' '+g+'岁'}).join(' · ');
+      var ages=mem.map(function(m){var g=ageAt(m.birthDate,photoDate);if(g==null)g=a.year-m.birthYear;if(g<0)return null;return esc(m.name)+' '+g+'岁'}).filter(Boolean).join(' · ');
       stage.innerHTML='<div class="big" id="growBig"><img src="'+resolveSrc(a.cover)+'" alt="'+a.year+'" /><span class="lbl">'+a.year+'　'+ages+'</span></div>';
       document.getElementById('growBig').addEventListener('click',function(){showGrowPhoto(a)});
     }
