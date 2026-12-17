@@ -10,8 +10,8 @@
 html{scroll-behavior:smooth}
 body{margin:0;color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;
   background-color:#fafbfc;
-  background-image:radial-gradient(circle,#d9dde2 .6px,transparent .7px);
-  background-size:5px 5px;
+  background-image:radial-gradient(circle,#e2e5e9 .55px,transparent .65px);
+  background-size:4px 4px;
 }
 a{color:inherit;text-decoration:none}
 img{display:block;width:100%}
