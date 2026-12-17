@@ -99,11 +99,9 @@ img{display:block;width:100%}
 .grow-ctrl button{border:1px solid var(--line);background:#fff;color:var(--ink-2);font-size:11px;padding:5px 11px;cursor:pointer}
 .grow-ctrl button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .grow-stage{display:flex;justify-content:center;background:var(--bg-2,#f0ece2);padding:12px;min-height:120px}
-.grow-stage{perspective:1600px;perspective-origin:center center}
-.grow-stage .big{position:relative;max-width:760px;width:100%;cursor:zoom-in;transform-origin:left center;backface-visibility:visible;box-shadow:0 6px 20px rgba(0,0,0,.12)}
-.grow-stage .big.flip{animation:pageflip .9s cubic-bezier(.5,.02,.25,1)}
-@keyframes pageflip{
-  0%{transform:rotateY(96deg);opacity:.2;box-shadow:14px 8px 30px rgba(0,0,0,.3)}
+.grow-stage{position:relative}
+.grow-stage .big{position:relative;max-width:760px;width:100%;cursor:zoom-in}
+
   35%{opacity:1}
   100%{transform:rotateY(0);opacity:1;box-shadow:0 6px 20px rgba(0,0,0,.12)}
 }
