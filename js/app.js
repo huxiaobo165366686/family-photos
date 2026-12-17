@@ -2,7 +2,7 @@
 (function(){
   'use strict';
   var TOKEN_KEY='family_album_token', API='https://api.github.com';
-  var state={data:null,flat:[],index:0};
+  var state={data:null,flat:[],index:0,filter:'all',person:'',tag:'',growIdx:0,growTimer:null,growMode:'play'};
   function $(s){return document.querySelector(s)}
   function esc(s){return String(s==null?'':s).replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
   function pad(n){return n<10?'0'+n:''+n}
@@ -31,6 +31,25 @@
     var seen={},u=[];
     data.albums.slice().sort(function(a,b){return a.year-b.year}).forEach(function(a){if(!seen[a.year]){seen[a.year]=1;u.push(a.year)}});
     document.getElementById('ticks').innerHTML=u.map(function(y){return '<a class="tick" href="#y'+y+'">'+y+'</a>'}).join('');
+    // 人物 / 标签下拉
+    var ps=document.getElementById('personFilter'),ts=document.getElementById('tagFilter');
+    var curP=ps.value,curT=ts.value;
+    ps.innerHTML='<option value="">全部人物</option>'+(data.members||[]).map(function(m){return '<option value="'+esc(m.name)+'">'+esc(m.name)+'</option>'}).join('');
+    var tags={};(data.albums||[]).forEach(function(a){if(a.tag)tags[a.tag]=1});
+    ts.innerHTML='<option value="">全部标签</option>'+Object.keys(tags).map(function(t){return '<option value="'+esc(t)+'">'+esc(t)+'</option>'}).join('');
+    ps.value=curP||'';ts.value=curT||'';
+    renderToday();
+  }
+  function renderToday(){
+    var d=new Date(),md=pad(d.getMonth()+1)+'-'+pad(d.getDate());
+    var hit=null;
+    state.data.albums.forEach(function(a){var m=String(a.datetime||'').match(/^\d{4}-(\d{2})-(\d{2})/);if(m&&m[1]+'-'+m[2]===md)hit=a});
+    var box=document.getElementById('todayBox');
+    if(!hit){box.style.display='none';return}
+    box.style.display='';
+    document.getElementById('todayText').textContent=hit.year+' 年的今天 · '+esc(hit.title||'')+(hit.note?'　'+esc(hit.note):'');
+    document.getElementById('todayImg').src=resolveSrc(hit.cover);
+    document.getElementById('todayImg').onclick=function(){var idx=-1;state.flat.forEach(function(it,i){if(it.src===resolveSrc(hit.cover))idx=i});if(idx>=0)open(idx)};
   }
 
   function render(){
@@ -40,6 +59,8 @@
     compactInfo(data);
     var list=data.albums.slice().sort(function(a,b){return (b.datetime||b.year+'').localeCompare(a.datetime||a.year+'')});
     if(state.filter&&state.filter!=='all')list=list.filter(function(a){return (a.type||'annual')===state.filter});
+    if(state.person)list=list.filter(function(){return true}); // 所有照片都含全家人
+    if(state.tag)list=list.filter(function(a){return (a.tag||'')===state.tag});
     var flat=[],mem=data.members||[];
     document.getElementById('gallery').innerHTML=list.map(function(a){
       var photos=a.photos&&a.photos.length?a.photos:[a.cover];
@@ -108,11 +129,122 @@
     Array.prototype.forEach.call(document.querySelectorAll('.f'),function(b){b.addEventListener('click',function(){
       Array.prototype.forEach.call(document.querySelectorAll('.f'),function(x){x.classList.remove('active')});b.classList.add('active');state.filter=b.dataset.f;render();
     })});
-    fetch('data/albums.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(d){state.data=d;render()}).catch(function(e){document.getElementById('gallery').innerHTML='<p style="text-align:center;padding:60px">加载失败：'+e.message+'</p>'});
+    fetch('data/albums.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(d){state.data=d;render();initGrow()}).catch(function(e){document.getElementById('gallery').innerHTML='<p style="text-align:center;padding:60px">加载失败：'+e.message+'</p>'});
+    document.getElementById('personFilter').addEventListener('change',function(){state.person=this.value;render()});
+    document.getElementById('tagFilter').addEventListener('change',function(){state.tag=this.value;render()});
+    document.getElementById('playBtn').addEventListener('click',togglePlay);
+    document.getElementById('modeBtn').addEventListener('click',toggleGrowMode);
+    document.getElementById('speakBtn').addEventListener('click',speak);
+    document.getElementById('editBtn').addEventListener('click',openEdit);
+    document.getElementById('deleteBtn').addEventListener('click',doDelete);
+    document.getElementById('edCancel').addEventListener('click',function(){document.getElementById('editModal').classList.remove('open')});
+    document.getElementById('edSave').addEventListener('click',saveEdit);
     document.getElementById('lbClose').addEventListener('click',close);
     document.getElementById('lbPrev').addEventListener('click',function(){step(-1)});
     document.getElementById('lbNext').addEventListener('click',function(){step(1)});
     document.getElementById('lightbox').addEventListener('click',function(e){if(e.target.id==='lightbox')close()});
     document.addEventListener('keydown',function(e){if(!document.getElementById('lightbox').classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
   });
+
+  /* ========== 慢慢长大：自动播放 / 并排对比 ========== */
+  function annualList(){return state.data.albums.filter(function(a){return (a.type||'annual')==='annual'}).sort(function(a,b){return a.year-b.year})}
+  function initGrow(){state.growIdx=0;drawGrow()}
+  function growItems(){return annualList()}
+  function drawGrow(){
+    var stage=document.getElementById('growStage'),strip=document.getElementById('growStrip');
+    var list=growItems();
+    if(!list.length){stage.innerHTML='<p style="font-size:12px;color:var(--ink-3)">暂无年度合影</p>';strip.innerHTML='';return}
+    if(state.growMode==='grid'){
+      stage.innerHTML='<div class="grow-grid">'+list.map(function(a,i){
+        return '<div class="g" data-g="'+i+'"><img src="'+resolveSrc(a.cover)+'" alt="'+esc(a.year)+'" loading="lazy" /><span>'+a.year+'</span></div>';
+      }).join('')+'</div>';
+      Array.prototype.forEach.call(stage.querySelectorAll('.g'),function(g){g.addEventListener('click',function(){var a=list[+g.dataset.g];showGrowPhoto(a)})});
+    }else{
+      var a=list[state.growIdx%list.length];
+      var mem=state.data.members||[],photoDate=(a.datetime||'').slice(0,10);
+      var ages=mem.map(function(m){var g=ageAt(m.birthDate,photoDate);if(g==null)g=a.year-m.birthYear;return esc(m.name)+' '+g+'岁'}).join(' · ');
+      stage.innerHTML='<div class="big" id="growBig"><img src="'+resolveSrc(a.cover)+'" alt="'+a.year+'" /><span class="lbl">'+a.year+'　'+ages+'</span></div>';
+      document.getElementById('growBig').addEventListener('click',function(){showGrowPhoto(a)});
+    }
+    strip.innerHTML=list.map(function(a,i){return '<button data-g="'+i+'" class="'+(i===state.growIdx%list.length?'on':'')+'">'+a.year+'</button>'}).join('');
+    Array.prototype.forEach.call(strip.querySelectorAll('button'),function(b){b.addEventListener('click',function(){state.growIdx=+b.dataset.g;drawGrow()})});
+  }
+  function showGrowPhoto(a){var idx=-1;state.flat.forEach(function(it,i){if(it.src===resolveSrc(a.cover))idx=i});if(idx>=0)open(idx)}
+  function togglePlay(){
+    var btn=document.getElementById('playBtn');
+    if(state.growTimer){clearInterval(state.growTimer);state.growTimer=null;btn.textContent='▶ 自动播放';btn.classList.remove('on')}
+    else{
+      if(state.growMode==='grid'){state.growMode='play';document.getElementById('modeBtn').textContent='并排对比';document.getElementById('modeBtn').classList.remove('on')}
+      state.growTimer=setInterval(function(){var n=growItems().length;if(!n)return;state.growIdx=(state.growIdx+1)%n;drawGrow()},2600);
+      btn.textContent='❚❚ 暂停';btn.classList.add('on');
+    }
+  }
+  function toggleGrowMode(){
+    var b=document.getElementById('modeBtn');
+    if(state.growTimer){clearInterval(state.growTimer);state.growTimer=null;document.getElementById('playBtn').textContent='▶ 自动播放';document.getElementById('playBtn').classList.remove('on')}
+    state.growMode=(state.growMode==='grid'?'play':'grid');
+    b.textContent=(state.growMode==='grid'?'返回播放':'并排对比');
+    b.classList.toggle('on',state.growMode==='grid');
+    drawGrow();
+  }
+
+  /* ========== 朗读说明 ========== */
+  function speak(){
+    var it=state.flat[state.index];if(!it)return;
+    if(!('speechSynthesis' in window)){alert('当前浏览器不支持语音朗读');return}
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(it.text||it.year+' 年全家福');
+    u.lang='zh-CN';u.rate=.9;window.speechSynthesis.speak(u);
+  }
+
+  /* ========== 编辑 / 删除 ========== */
+  function currentAlbum(){var it=state.flat[state.index],found=null;
+    state.data.albums.forEach(function(a){(a.photos||[]).forEach(function(p){if(resolveSrc(p)===it.src)found=a})});return found}
+  function openEdit(){
+    if(!token()){var t=window.prompt('请先输入 GitHub 令牌：');if(t)localStorage.setItem(TOKEN_KEY,t.trim());else return}
+    var a=currentAlbum();if(!a)return;
+    document.getElementById('edTitle').value=a.title||'';
+    document.getElementById('edDatetime').value=String(a.datetime||'').replace(' ','T').slice(0,19);
+    document.getElementById('edPlace').value=a.place||'';
+    document.getElementById('edTag').value=a.tag||'';
+    document.getElementById('edNote').value=a.note||'';
+    document.getElementById('editModal').dataset.id=a.id||a.year;
+    document.getElementById('editModal').classList.add('open');
+  }
+  function saveEdit(){
+    var m=document.getElementById('editModal'),id=m.dataset.id;
+    var title=document.getElementById('edTitle').value.trim();
+    var dt=document.getElementById('edDatetime').value.trim().replace('T',' ');
+    var place=document.getElementById('edPlace').value.trim();
+    var tag=document.getElementById('edTag').value.trim();
+    var note=document.getElementById('edNote').value.trim();
+    var bs=m.querySelectorAll('.mbtn');Array.prototype.forEach.call(bs,function(b){b.disabled=true});
+    writeAlbum(id,'编辑记录：'+id,function(a){a.title=title;a.datetime=dt;a.place=place;a.tag=tag;a.note=note;if(!a.captions)a.captions=[];a.captions[0]=note})
+      .then(function(){sync(id,function(a){a.title=title;a.datetime=dt;a.place=place;a.tag=tag;a.note=note;if(!a.captions)a.captions=[];a.captions[0]=note});m.classList.remove('open');render();show()})
+      .catch(function(e){alert('保存失败：'+e.message)})
+      .finally(function(){Array.prototype.forEach.call(bs,function(b){b.disabled=false})});
+  }
+  function doDelete(){
+    var a=currentAlbum();if(!a)return;
+    if(!confirm('确定删除「'+(a.title||a.year)+'」这条记录及其所有照片吗？此操作不可撤销。'))return;
+    if(!token()){var t=window.prompt('请先输入 GitHub 令牌：');if(t)localStorage.setItem(TOKEN_KEY,t.trim());else return}
+    var id=String(a.id||a.year);
+    var photos=(a.photos||[]).slice();
+    var tasks=photos.map(function(p){
+      return ghApi(repoBase()+'/contents/'+encodeURIComponent(p)+'?ref='+(cfg().branch||'main'))
+        .then(function(f){return ghApi(repoBase()+'/contents/'+encodeURIComponent(p),{method:'DELETE',body:{message:'删除照片：'+id,sha:f.sha,branch:cfg().branch||'main'}})})
+        .catch(function(){});
+    });
+    Promise.all(tasks).then(function(){
+      return ghApi(repoBase()+'/contents/data/albums.json?ref='+(cfg().branch||'main')).then(function(f){
+        var d=JSON.parse(decodeURIComponent(escape(atob(f.content.replace(/\s/g,'')))));
+        d.albums=d.albums.filter(function(x){return String(x.id||x.year)!==id});
+        return ghApi(repoBase()+'/contents/data/albums.json',{method:'PUT',body:{message:'删除记录：'+id,content:b64(JSON.stringify(d,null,2)),sha:f.sha,branch:cfg().branch||'main'}});
+      });
+    }).then(function(){
+      state.data.albums=state.data.albums.filter(function(x){return String(x.id||x.year)!==id});
+      close();render();initGrow();alert('已删除');
+    }).catch(function(e){alert('删除失败：'+e.message)});
+  }
+
 })();
