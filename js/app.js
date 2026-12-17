@@ -13,7 +13,7 @@
   function ageAt(b,p){if(!b||!p)return null;var a=String(b).split('-'),d=String(p).split('-');if(a.length<3||d.length<3)return null;var n=(+d[0])-(+a[0]);if((+d[1])<(+a[1])||((+d[1])===(+a[1])&&(+d[2])<(+a[2])))n--;return n}
 
   function clock(){
-    function tick(){var d=new Date();document.getElementById('spClock').textContent=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())}
+    function tick(){var d=new Date();document.getElementById('spClock').textContent=d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())}
     tick();setInterval(tick,1000);
   }
   function compactInfo(data){
