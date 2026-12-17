@@ -160,6 +160,4 @@ img{display:block;width:100%}
 .vow-sign{display:block;margin-top:16px;font-family:var(--serif);font-size:14px;color:var(--seal);letter-spacing:.18em}
 
 /* 时间戳与寄语之间的分割线 */
-.divider{display:flex;align-items:center;justify-content:center;gap:12px;max-width:520px;margin:6px auto 4px;color:var(--seal)}
-.divider i{height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--line) 20%,var(--line) 80%,transparent)}
-.divider span{font-size:10px}
+.divider{height:1px;width:100%;margin:14px 0 4px;background:var(--line)}
