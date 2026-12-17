@@ -4,122 +4,49 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>我们家的年 · 扈小波 谢四燕 扈愈</title>
-  <meta name="description" content="从二〇一一到今天，一年一张全家福，也收着每一个值得记下的日子。" />
+  <meta name="description" content="一年一张全家福，和一些值得记下的日子。" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- 顶栏 -->
   <header class="bar" id="top">
-    <div class="wrap bar-in">
-      <a class="logo" href="#top"><span class="logo-dot"></span>我们家的年</a>
-      <nav class="nav">
-        <a href="#line">时间轴</a>
-        <a href="#people">一家人</a>
-        <button class="nav-key" id="keyBtn" type="button">密钥</button>
-        <a class="nav-add" href="upload.html">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-          上传照片
-        </a>
-      </nav>
+    <div class="bar-in">
+      <a class="logo" href="#top">我们家的年</a>
+      <a class="add" href="upload.html">+ 上传照片</a>
     </div>
   </header>
 
-  <!-- 序 -->
-  <section class="prologue">
-    <div class="wrap pro-in">
-      <p class="pro-kicker">FAMILY TIME ARCHIVE · 家庭时光档案</p>
-      <h1 class="pro-title">我们家的<span>年</span></h1>
-      <p class="pro-desc" id="proDesc">时间向前，我们在一张张照片里慢慢长大。</p>
-
-      <div class="board">
-        <div class="cell">
-          <span class="cell-k">此刻</span>
-          <span class="cell-v mono" id="liveClock">--:--:--</span>
-          <span class="cell-s" id="liveDate">—</span>
-        </div>
-        <div class="cell">
-          <span class="cell-k">第一段合影</span>
-          <span class="cell-v" id="firstYear">—</span>
-          <span class="cell-s" id="firstNote">—</span>
-        </div>
-        <div class="cell">
-          <span class="cell-k">已珍藏</span>
-          <span class="cell-v"><b id="countMoments">—</b> 段</span>
-          <span class="cell-s"><b id="countPhotos">—</b> 张照片</span>
-        </div>
-        <div class="cell">
-          <span class="cell-k">跨度</span>
-          <span class="cell-v"><b id="spanYears">—</b> 年</span>
-          <span class="cell-s" id="spanRange">—</span>
-        </div>
-      </div>
-
-      <div class="ticks" id="ticks"></div>
-      <a class="pro-go" href="#line">沿着时间往下走 <span>↓</span></a>
+  <section class="intro">
+    <h1>我们家的<span>年</span></h1>
+    <p id="introSub">一年一张，慢慢长大</p>
+    <div class="strip">
+      <span>跨度 <b id="spYears">—</b> 年</span>
+      <i></i>
+      <span><b id="spPhotos">—</b> 张照片</span>
+      <i></i>
+      <span class="mono" id="spClock">--:--:--</span>
     </div>
+    <div class="family" id="family"></div>
+    <div class="ticks" id="ticks"></div>
   </section>
 
-  <!-- 一家人 -->
-  <section class="people" id="people">
-    <div class="wrap">
-      <div class="band-head">
-        <span class="band-index">01</span>
-        <div><h2>一家人</h2><p>出生在不同年份，在同一条时间线上相遇。</p></div>
-      </div>
-      <div class="people-grid" id="peopleGrid"></div>
-    </div>
-  </section>
+  <div class="toolbar">
+    <button class="f active" data-f="all">全部</button>
+    <button class="f" data-f="annual">年度合影</button>
+    <button class="f" data-f="event">特别日子</button>
+  </div>
 
-  <!-- 时间轴 -->
-  <section class="line-sec" id="line">
-    <div class="wrap">
-      <div class="band-head">
-        <span class="band-index">02</span>
-        <div><h2>时间轴</h2><p>年度合影，和那些值得单独记下的日子。</p></div>
-      </div>
-      <div class="filters" id="filters">
-        <button class="f active" data-f="all">全部</button>
-        <button class="f" data-f="annual">年度合影</button>
-        <button class="f" data-f="event">特别日子</button>
-      </div>
-      <div class="tip-line">照片说明和这一年的备注可以直接在框里写，停一下就自动保存。</div>
-      <div class="timeline" id="timeline"><p class="loading">正在沿时间回溯…</p></div>
-    </div>
-  </section>
+  <main id="gallery"></main>
 
   <footer class="end">
-    <div class="wrap end-in">
-      <p class="end-cn">时间还在往前，故事未完待续</p>
-      <p class="end-sub">下一次快门，留给下一个值得记下的日子。</p>
-      <a href="upload.html">上传一张照片 <span>→</span></a>
-      <div class="end-meta"><span id="footSpan">—</span><span>·</span><span>扈小波 谢四燕 扈愈 一家</span></div>
-    </div>
+    <a href="upload.html">为下一年留一张合影 →</a>
   </footer>
 
-  <!-- 灯箱 -->
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <button class="lb-x" id="lbClose" aria-label="关闭">×</button>
     <button class="lb-a lb-prev" id="lbPrev" aria-label="上一张">‹</button>
-    <figure>
-      <div class="lb-photo"><img id="lbImg" src="" alt="" /></div>
-      <figcaption><span class="lb-year" id="lbYear"></span><span class="lb-cap" id="lbCap"></span></figcaption>
-      <span class="lb-count mono" id="lbCount"></span>
-    </figure>
+    <img id="lbImg" src="" alt="" />
     <button class="lb-a lb-next" id="lbNext" aria-label="下一张">›</button>
-  </div>
-
-  <!-- 密钥弹窗 -->
-  <div class="modal" id="keyModal" aria-hidden="true">
-    <div class="modal-box">
-      <h3>上传密钥</h3>
-      <p>写照片说明、上传新照片都需要它。密钥只存在这台设备，不会暴露在网页上。</p>
-      <input type="password" id="keyInput" placeholder="github_pat_..." autocomplete="off" />
-      <div class="modal-actions">
-        <button class="mbtn ghost" id="keyCancel">取消</button>
-        <button class="mbtn" id="keySave">保存</button>
-      </div>
-      <a class="modal-help" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">如何生成密钥？ →</a>
-    </div>
+    <div class="lb-cap"><span id="lbYear"></span><span id="lbText"></span><span class="mono" id="lbCount"></span></div>
   </div>
 
   <script src="data/inline/2011.js"></script>
