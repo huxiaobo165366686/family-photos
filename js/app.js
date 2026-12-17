@@ -184,8 +184,9 @@
       var a=list[state.growIdx%list.length];
       var mem=state.data.members||[],photoDate=(a.datetime||'').slice(0,10);
       var ages=mem.map(function(m){var g=ageAt(m.birthDate,photoDate);if(g==null)g=a.year-m.birthYear;if(g<0)return null;return esc(m.name)+' '+g+'岁'}).filter(Boolean).join(' · ');
-      stage.innerHTML='<div class="big" id="growBig"><img src="'+resolveSrc(a.cover)+'" alt="'+a.year+'" /><span class="lbl">'+a.year+'　'+ages+'</span></div>';
+      stage.innerHTML='<div class="big'+(state.autoFlip?' flip':'')+'" id="growBig"><img src="'+resolveSrc(a.cover)+'" alt="'+a.year+'" /><span class="lbl">'+a.year+'　'+ages+'</span></div>';
       document.getElementById('growBig').addEventListener('click',function(){showGrowPhoto(a)});
+      state.autoFlip=false;
     }
     // 播放条：每个年份只显示一次，点击跳到该年第一张
     var curYear=list[state.growIdx%list.length].year,seen={},years=[];
@@ -199,7 +200,7 @@
     if(state.growTimer){clearInterval(state.growTimer);state.growTimer=null;btn.textContent='▶ 自动播放';btn.classList.remove('on')}
     else{
       if(state.growMode==='grid'){state.growMode='play';document.getElementById('modeBtn').textContent='并排对比';document.getElementById('modeBtn').classList.remove('on')}
-      state.growTimer=setInterval(function(){var n=growItems().length;if(!n)return;state.growIdx=(state.growIdx+1)%n;drawGrow()},2600);
+      state.growTimer=setInterval(function(){var n=growItems().length;if(!n)return;state.growIdx=(state.growIdx+1)%n;state.autoFlip=true;drawGrow()},2600);
       btn.textContent='❚❚ 暂停';btn.classList.add('on');
     }
   }
