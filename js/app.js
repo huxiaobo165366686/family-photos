@@ -7,6 +7,11 @@
   function esc(s){return String(s==null?'':s).replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
   function pad(n){return n<10?'0'+n:''+n}
   function cfg(){return window.SITE_CONFIG||{}}
+  function nowClock(){
+    var el=document.getElementById('nowClock');if(!el)return;
+    function tick(){var d=new Date();el.textContent=d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())}
+    tick();setInterval(tick,1000);
+  }
   function token(){return (localStorage.getItem(TOKEN_KEY)||'').trim()}
   function resolveSrc(p){return (window.__INLINE_PHOTOS||{})[p]||p}
   function fmtStamp(s){var m=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2}):(\d{2})$/);return m?(m[1]+'.'+m[2]+'.'+m[3]+' '+m[4]+':'+m[5]+':'+m[6]):esc(s||'')}
@@ -137,6 +142,7 @@
   function step(d){state.index=(state.index+d+state.flat.length)%state.flat.length;show()}
 
   document.addEventListener('DOMContentLoaded',function(){
+    nowClock();
     Array.prototype.forEach.call(document.querySelectorAll('.f'),function(b){b.addEventListener('click',function(){
       Array.prototype.forEach.call(document.querySelectorAll('.f'),function(x){x.classList.remove('active')});b.classList.add('active');state.filter=b.dataset.f;render();
     })});
@@ -158,9 +164,9 @@
   });
 
   /* ========== 慢慢长大：自动播放 / 并排对比 ========== */
-  function annualList(){return state.data.albums.filter(function(a){return (a.type||'annual')==='annual'}).sort(function(a,b){return a.year-b.year})}
   function initGrow(){state.growIdx=0;drawGrow()}
-  function growItems(){return annualList()}
+  // 全部照片（含特别日子）按时间从早到晚，才看得出慢慢长大
+  function growItems(){return state.data.albums.slice().sort(function(a,b){return (a.datetime||a.year+'').localeCompare(b.datetime||b.year+'')})}
   function drawGrow(){
     var stage=document.getElementById('growStage'),strip=document.getElementById('growStrip');
     var list=growItems();
@@ -177,7 +183,7 @@
       stage.innerHTML='<div class="big" id="growBig"><img src="'+resolveSrc(a.cover)+'" alt="'+a.year+'" /><span class="lbl">'+a.year+'　'+ages+'</span></div>';
       document.getElementById('growBig').addEventListener('click',function(){showGrowPhoto(a)});
     }
-    strip.innerHTML=list.map(function(a,i){return '<button data-g="'+i+'" class="'+(i===state.growIdx%list.length?'on':'')+'">'+a.year+'</button>'}).join('');
+    strip.innerHTML=list.map(function(a,i){return '<button data-g="'+i+'" class="'+(i===state.growIdx%list.length?'on':'')+'">'+a.year+(a.type==='event'?' · '+esc(a.tag||'特别'):'')+'</button>'}).join('');
     Array.prototype.forEach.call(strip.querySelectorAll('button'),function(b){b.addEventListener('click',function(){state.growIdx=+b.dataset.g;drawGrow()})});
   }
   function showGrowPhoto(a){var idx=-1;state.flat.forEach(function(it,i){if(it.src===resolveSrc(a.cover))idx=i});if(idx>=0)open(idx)}
