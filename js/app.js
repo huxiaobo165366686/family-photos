@@ -12,21 +12,12 @@
   function fmtStamp(s){var m=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2}):(\d{2})$/);return m?(m[1]+'.'+m[2]+'.'+m[3]+' '+m[4]+':'+m[5]+':'+m[6]):esc(s||'')}
   function ageAt(b,p){if(!b||!p)return null;var a=String(b).split('-'),d=String(p).split('-');if(a.length<3||d.length<3)return null;var n=(+d[0])-(+a[0]);if((+d[1])<(+a[1])||((+d[1])===(+a[1])&&(+d[2])<(+a[2])))n--;return n}
 
-  function clock(){
-    function tick(){var d=new Date();document.getElementById('spClock').textContent=d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())}
-    tick();setInterval(tick,1000);
-  }
   function compactInfo(data){
     var years=data.albums.map(function(a){return a.year});
     var photos=data.albums.reduce(function(n,a){return n+(a.photos?a.photos.length:1)},0);
     document.getElementById('spYears').textContent=Math.max.apply(null,years)-Math.min.apply(null,years);
     document.getElementById('spPhotos').textContent=photos;
     // 家庭：小小一行
-    var today=new Date().getFullYear();
-    document.getElementById('family').innerHTML=(data.members||[]).map(function(m){
-      var g=ageAt(m.birthDate,today+'-12-31');if(g==null)g=today-m.birthYear;
-      return '<span>'+esc(m.name)+' <b>'+g+'</b>岁</span>';
-    }).join('');
     // 年份刻度
     var seen={},u=[];
     data.albums.slice().sort(function(a,b){return a.year-b.year}).forEach(function(a){if(!seen[a.year]){seen[a.year]=1;u.push(a.year)}});
@@ -55,7 +46,7 @@
   function render(){
     var data=state.data;
     document.getElementById('introSub').textContent=data.subtitle||'';
-    document.title=(data.siteTitle||'我们的时间')+' · '+(data.familyName||'');
+    document.title=data.siteTitle||'我们的时间';
     compactInfo(data);
     var list=data.albums.slice().sort(function(a,b){return (b.datetime||b.year+'').localeCompare(a.datetime||a.year+'')});
     if(state.filter&&state.filter!=='all')list=list.filter(function(a){return (a.type||'annual')===state.filter});
@@ -68,21 +59,42 @@
       photos.forEach(function(p){flat.push({src:resolveSrc(p),year:a.year,text:(a.title||'')+(a.note?'　'+a.note:'')})});
       var photoDate=(a.datetime||'').slice(0,10);
       var ages=mem.map(function(m){var g=ageAt(m.birthDate,photoDate);if(g==null)g=a.year-m.birthYear;return '<b>'+g+'岁</b> '+esc(m.name)}).join('　·　');
-      return '<article class="item" id="y'+a.year+'">'+
+      return '<article class="item card" id="y'+a.year+'">'+
+        '<div class="card-head">'+
+          '<span class="cap-year">'+a.year+'</span>'+
+          '<span class="cap-tag">'+esc(a.tag||'合影')+'</span>'+
+          '<span class="card-title">'+esc(a.title||'')+'</span>'+
+        '</div>'+
         '<div class="photo" data-index="'+start+'"><img src="'+resolveSrc(a.cover)+'" alt="'+esc(a.title||'')+'" loading="lazy" />'+
         (photos.length>1?'<span class="badge">'+photos.length+' 张</span>':'')+'</div>'+
         '<div class="cap">'+
-          '<div class="cap-top"><span class="cap-year">'+a.year+'</span>'+
-            '<span class="cap-tag">'+esc(a.tag||'合影')+'</span>'+
+          '<div class="cap-top">'+
             (a.datetime?'<span class="cap-date">'+fmtStamp(a.datetime)+'</span>':'')+
-            (a.place?'<span class="cap-place">'+esc(a.place)+'</span>':'')+'</div>'+
-          (ages?'<div class="cap-ages">'+ages+'</div>':'')+
+            (a.place?'<span class="cap-place">'+esc(a.place)+'</span>':'')+
+            (ages?'<span class="cap-ages">'+ages+'</span>':'')+
+          '</div>'+
           '<div class="cap-fields">'+
             '<input class="cap-in'+((a.note||caps[0])?' filled':'')+'" data-id="'+esc(a.id||a.year)+'" data-i="0" type="text" value="'+esc(a.note||caps[0]||'')+'" placeholder="写点说明（可不填）" />'+
           '</div><span class="field-state"></span>'+
         '</div></article>';
     }).join('');
     state.flat=flat;
+    // 年份高亮：滚动时点亮当前年份，并滚动到可视
+    var ticks=document.querySelectorAll('.tick'),cards=document.querySelectorAll('.item');
+    function markYear(){
+      var cur=null,min=9999;
+      Array.prototype.forEach.call(cards,function(c){
+        var r=c.getBoundingClientRect();
+        if(r.bottom<80)return;
+        var d=Math.abs(r.top-100);
+        if(d<min){min=d;cur=c.id.replace('y','')}
+      });
+      if(!cur&&cards.length)cur=cards[0].id.replace('year-','');
+      Array.prototype.forEach.call(ticks,function(t){t.classList.toggle('on',t.dataset.year===cur)});
+    }
+    Array.prototype.forEach.call(ticks,function(t){t.dataset.year=t.getAttribute('href').replace('#y','')});
+    markYear();
+    if(!state._spy){state._spy=true;window.addEventListener('scroll',function(){var t=document.querySelectorAll('.tick');if(t.length)markYear()},{passive:true})}
     Array.prototype.forEach.call(document.querySelectorAll('.photo'),function(el){el.addEventListener('click',function(){open(parseInt(el.dataset.index,10))})});
     Array.prototype.forEach.call(document.querySelectorAll('.cap-in'),function(inp){bindAutoSave(inp,function(v){
       var id=inp.dataset.id,i=parseInt(inp.dataset.i,10);
@@ -125,7 +137,6 @@
   function step(d){state.index=(state.index+d+state.flat.length)%state.flat.length;show()}
 
   document.addEventListener('DOMContentLoaded',function(){
-    clock();
     Array.prototype.forEach.call(document.querySelectorAll('.f'),function(b){b.addEventListener('click',function(){
       Array.prototype.forEach.call(document.querySelectorAll('.f'),function(x){x.classList.remove('active')});b.classList.add('active');state.filter=b.dataset.f;render();
     })});
