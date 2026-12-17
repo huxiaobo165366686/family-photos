@@ -187,13 +187,9 @@
       var src=resolveSrc(a.cover);
       if(state.autoFlip && state.prevGrowSrc && state.prevGrowSrc!==src){
         // 卷起来：新照片在底层，旧照片被卷轴从右往左卷走
-        stage.innerHTML='<div class="big book" id="growBig">'+
-          '<img class="book-under" src="'+src+'" alt="'+a.year+'" />'+
-          '<div class="book-shadow"></div>'+
-          '<div class="book-page">'+
-            '<div class="face front"><img src="'+state.prevGrowSrc+'" alt="" /></div>'+
-            '<div class="face back"><img src="'+state.prevGrowSrc+'" alt="" /></div>'+
-          '</div>'+
+        stage.innerHTML='<div class="big soft" id="growBig">'+
+          '<img class="soft-under" src="'+state.prevGrowSrc+'" alt="" />'+
+          '<img class="soft-in" src="'+src+'" alt="'+a.year+'" />'+
           '<span class="lbl">'+a.year+'　'+ages+'</span></div>';
       }else{
         stage.innerHTML='<div class="big" id="growBig"><img src="'+src+'" alt="'+a.year+'" /><span class="lbl">'+a.year+'　'+ages+'</span></div>';
