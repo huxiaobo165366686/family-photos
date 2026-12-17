@@ -19,27 +19,44 @@
     <h1>我们的<span>时间</span></h1>
     <p id="introSub">一年一张，慢慢长大</p>
     <div class="strip">
-      <span>跨度 <b id="spYears">—</b> 年</span>
-      <i></i>
-      <span><b id="spPhotos">—</b> 张照片</span>
-      <i></i>
+      <span>跨度 <b id="spYears">—</b> 年</span><i></i>
+      <span><b id="spPhotos">—</b> 张照片</span><i></i>
       <span class="mono" id="spClock">----.--.-- --:--:--</span>
     </div>
     <div class="family" id="family"></div>
     <div class="ticks" id="ticks"></div>
   </section>
 
+  <!-- 那年今天 -->
+  <section class="today" id="todayBox" style="display:none">
+    <div class="today-in"><span class="today-k">那年今天</span><span id="todayText"></span><img id="todayImg" src="" alt="" /></div>
+  </section>
+
+  <!-- 慢慢长大 -->
+  <section class="grow" id="grow">
+    <div class="grow-head">
+      <div><h2>慢慢长大</h2><p>一年一张，连起来看</p></div>
+      <div class="grow-ctrl">
+        <button id="playBtn" type="button">▶ 自动播放</button>
+        <button id="modeBtn" type="button">并排对比</button>
+      </div>
+    </div>
+    <div class="grow-stage" id="growStage"></div>
+    <div class="grow-strip" id="growStrip"></div>
+  </section>
+
   <div class="toolbar">
     <button class="f active" data-f="all">全部</button>
     <button class="f" data-f="annual">年度合影</button>
     <button class="f" data-f="event">特别日子</button>
+    <span class="tool-sep"></span>
+    <select id="personFilter" class="sel" title="按人物筛选"><option value="">人物</option></select>
+    <select id="tagFilter" class="sel" title="按标签筛选"><option value="">标签</option></select>
   </div>
 
   <main id="gallery"></main>
 
-  <footer class="end">
-    <a href="upload.html">为下一年留一张合影 →</a>
-  </footer>
+  <footer class="end"><a href="upload.html">为下一年留一张合影 →</a></footer>
 
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <button class="lb-x" id="lbClose" aria-label="关闭">×</button>
@@ -47,6 +64,27 @@
     <img id="lbImg" src="" alt="" />
     <button class="lb-a lb-next" id="lbNext" aria-label="下一张">›</button>
     <div class="lb-cap"><span id="lbYear"></span><span id="lbText"></span><span class="mono" id="lbCount"></span></div>
+    <div class="lb-tools">
+      <button id="speakBtn" type="button">🔊 读说明</button>
+      <button id="editBtn" type="button">✎ 编辑</button>
+      <button id="deleteBtn" type="button">✕ 删除</button>
+    </div>
+  </div>
+
+  <!-- 编辑弹窗 -->
+  <div class="modal" id="editModal" aria-hidden="true">
+    <div class="modal-box">
+      <h3>编辑这条记录</h3>
+      <label>标题</label><input type="text" id="edTitle" />
+      <label>拍摄时间</label><input type="datetime-local" id="edDatetime" step="1" />
+      <label>地点</label><input type="text" id="edPlace" />
+      <label>标签</label><input type="text" id="edTag" />
+      <label>说明</label><textarea id="edNote"></textarea>
+      <div class="modal-actions">
+        <button class="mbtn ghost" id="edCancel">取消</button>
+        <button class="mbtn" id="edSave">保存</button>
+      </div>
+    </div>
   </div>
 
   <script src="data/inline/2011.js"></script>
