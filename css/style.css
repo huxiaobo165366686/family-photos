@@ -1,6 +1,6 @@
 /* 照片为主 */
 :root{
-  --bg:#f6f4ee; --ink:#2a2721; --ink-2:#6b6458; --ink-3:#9a9183;
+  --bg:#f6f4ee; --ink:#2a2721; --ink-2:#4f4a40; --ink-3:#6f675a;
   --line:#e4ded1; --seal:#a4402f;
   --serif:"Songti SC","STSong","Noto Serif CJK SC",serif;
   --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
@@ -30,8 +30,11 @@ img{display:block;width:100%}
 .strip i{width:1px;height:10px;background:var(--line)}
 .family{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:10px auto 0;font-size:10px;color:var(--ink-3)}
 .family span b{color:var(--ink-2);font-weight:600}
-.ticks{position:relative;display:flex;justify-content:center;flex-wrap:wrap;gap:4px 10px;max-width:620px;margin:16px auto 0}
-.tick{font-family:var(--mono);font-size:9px;color:var(--ink-3);padding:3px 5px;border-bottom:1px solid transparent}
+.ticks{position:relative;display:flex;gap:6px;max-width:860px;margin:16px auto 0;overflow-x:auto;padding:2px 2px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.ticks::-webkit-scrollbar{display:none}
+.tick{flex:0 0 auto;font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ink-2);padding:5px 12px;border:1px solid var(--line);border-radius:20px;background:#fff;white-space:nowrap;transition:.2s}
+.tick:hover{color:var(--seal);border-color:var(--seal)}
+.tick.on{background:var(--seal);color:#fff;border-color:var(--seal)}
 .tick:hover{color:var(--seal);border-color:var(--seal)}
 .toolbar{max-width:1280px;margin:0 auto;padding:0 5vw 14px;display:flex;gap:6px}
 .f{border:1px solid var(--line);background:#fff;color:var(--ink-3);font-size:10px;padding:4px 10px;cursor:pointer}
@@ -41,7 +44,7 @@ img{display:block;width:100%}
 #gallery{max-width:1280px;margin:0 auto;padding:0 0 40px}
 .item{padding:0 0 46px}
 .photo{position:relative;width:calc(100% - 16px);margin:0 8px;border:5px solid #fff;outline:1px solid var(--line);box-shadow:0 3px 14px rgba(60,45,25,.10);cursor:zoom-in;overflow:hidden;background:#e9e4d9}
-.photo img{width:100%;height:auto;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.photo img{width:auto;max-width:100%;max-height:66vh;object-fit:contain;display:block;margin:0 auto;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .photo:hover img{transform:scale(1.015)}
 .photo .badge{position:absolute;left:14px;top:14px;background:rgba(42,39,33,.72);color:#fff;font-family:var(--mono);font-size:10px;padding:4px 9px;letter-spacing:.08em}
 .cap{padding:12px 5vw 0;max-width:1280px;margin:0 auto}
@@ -122,3 +125,13 @@ img{display:block;width:100%}
 .mbtn{padding:8px 16px;background:var(--ink);color:#fff;border:0;font-size:12px;cursor:pointer}
 .mbtn.ghost{background:transparent;color:var(--ink-2);border:1px solid var(--line)}
 .mbtn.del{background:var(--seal)}
+
+/* 卡片：年份在上 */
+.item.card{background:#fff;border:1px solid var(--line);padding:10px;box-shadow:0 3px 14px rgba(60,45,25,.05)}
+.card-head{display:flex;align-items:baseline;gap:10px;padding:2px 4px 9px;flex-wrap:wrap}
+.card-head .cap-year{font-family:var(--serif);font-size:24px;letter-spacing:.04em}
+.card-head .card-title{font-family:var(--serif);font-size:14px;color:var(--ink-2)}
+.cap-top{display:flex;gap:12px;flex-wrap:wrap;align-items:baseline}
+.cap-ages{color:var(--ink-2)}
+.cap-date,.cap-place{color:var(--ink-2)}
+.intro p{color:var(--ink-2)}
