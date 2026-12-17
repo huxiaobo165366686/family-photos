@@ -12,9 +12,9 @@
       "datetime": "2026-12-17 11:11:00",
       "place": "泸州高中",
       "note": "泸州高三一诊考试全班第一，实验班年级第六名。",
-      "cover": "photos/2026/family-2026-2.inline.jpg",
+      "cover": "photos/2026/family-2026-2.jpg",
       "photos": [
-        "photos/2026/family-2026-2.inline.jpg"
+        "photos/2026/family-2026-2.jpg"
       ],
       "captions": [
         "泸州高三一诊考试全班第一，实验班年级第六名。"
@@ -29,9 +29,9 @@
       "datetime": "2026-11-28 12:25:00",
       "place": "泸州 · 滨江路",
       "note": "天气很好，一家人逛滨江路，非常开心。",
-      "cover": "photos/2026/family-2026-1.inline.jpg",
+      "cover": "photos/2026/family-2026-1.jpg",
       "photos": [
-        "photos/2026/family-2026-1.inline.jpg"
+        "photos/2026/family-2026-1.jpg"
       ],
       "captions": [
         "谢四燕回泸州，天气很好，一家人逛滨江路，非常开心。"
@@ -43,9 +43,9 @@
       "date": "2026-02-16",
       "place": "泸州市 栖龙圣境 6栋1004号",
       "note": "又是一年除夕，三人同框，灯火可亲。",
-      "cover": "photos/2025/family-2025.inline.jpg",
+      "cover": "photos/2025/inline-2025.jpg",
       "photos": [
-        "photos/2025/family-2025.inline.jpg"
+        "photos/2025/inline-2025.jpg"
       ],
       "datetime": "2026-02-16 14:56:00",
       "type": "annual",
@@ -61,9 +61,9 @@
       "date": "2025-01-28",
       "place": "泸州市 栖龙圣境小区",
       "note": "新春将至，一家人整整齐齐。",
-      "cover": "photos/2024/family-2024.inline.jpg",
+      "cover": "photos/2024/inline-2024.jpg",
       "photos": [
-        "photos/2024/family-2024.inline.jpg"
+        "photos/2024/inline-2024.jpg"
       ],
       "datetime": "2025-01-28 21:13:08",
       "type": "annual",
@@ -79,9 +79,9 @@
       "date": "2024-02-09",
       "place": "泸州 柏林郡小区",
       "note": "岁岁常欢愉，年年皆胜意。",
-      "cover": "photos/2023/family-2023.inline.jpg",
+      "cover": "photos/2023/inline-2023.jpg",
       "photos": [
-        "photos/2023/family-2023.inline.jpg"
+        "photos/2023/inline-2023.jpg"
       ],
       "datetime": "2024-02-09 00:00:00",
       "type": "annual",
@@ -97,9 +97,9 @@
       "date": "2023-01-21",
       "place": "内江 龙湾半岛小区（张静家）",
       "note": "围坐一堂，就是最好的年。",
-      "cover": "photos/2022/family-2022.inline.jpg",
+      "cover": "photos/2022/inline-2022.jpg",
       "photos": [
-        "photos/2022/family-2022.inline.jpg"
+        "photos/2022/inline-2022.jpg"
       ],
       "datetime": "2023-01-21 18:50:00",
       "type": "annual",
@@ -115,9 +115,9 @@
       "date": "",
       "place": "四川内江 龙湾半岛小区（张静家）",
       "note": "新的一年，平安喜乐。",
-      "cover": "photos/2021/family-2021.inline.jpg",
+      "cover": "photos/2021/inline-2021.jpg",
       "photos": [
-        "photos/2021/family-2021.inline.jpg"
+        "photos/2021/inline-2021.jpg"
       ],
       "datetime": "2022-02-01 00:00:00",
       "type": "annual",
@@ -133,9 +133,9 @@
       "date": "",
       "place": "内江 碑木镇（谢伟家）",
       "note": "特别的一年，团圆更显珍贵。",
-      "cover": "photos/2020/family-2020.inline.jpg",
+      "cover": "photos/2020/inline-2020.jpg",
       "photos": [
-        "photos/2020/family-2020.inline.jpg"
+        "photos/2020/inline-2020.jpg"
       ],
       "datetime": "2021-02-11 21:14:00",
       "type": "annual",
@@ -151,9 +151,9 @@
       "date": "",
       "place": "泸州 水晶城小区3-701",
       "note": "笑容里藏着成长的痕迹。",
-      "cover": "photos/2019/family-2019.inline.jpg",
+      "cover": "photos/2019/inline-2019.jpg",
       "photos": [
-        "photos/2019/family-2019.inline.jpg"
+        "photos/2019/inline-2019.jpg"
       ],
       "datetime": "2020-01-24 19:02:00",
       "type": "annual",
@@ -169,9 +169,9 @@
       "date": "",
       "place": "泸州 水晶城小区3-701",
       "note": "日子越过越有滋味。",
-      "cover": "photos/2018/family-2018.inline.jpg",
+      "cover": "photos/2018/inline-2018.jpg",
       "photos": [
-        "photos/2018/family-2018.inline.jpg"
+        "photos/2018/inline-2018.jpg"
       ],
       "datetime": "2019-02-04 15:52:00",
       "type": "annual",
@@ -187,9 +187,9 @@
       "date": "",
       "place": "泸州 水晶城3-701",
       "note": "那年你们还小，我们正年轻。",
-      "cover": "photos/2013/family-2013.inline.jpg",
+      "cover": "photos/2013/inline-2013.jpg",
       "photos": [
-        "photos/2013/family-2013.inline.jpg"
+        "photos/2013/inline-2013.jpg"
       ],
       "datetime": "2014-01-30 00:00:00",
       "type": "annual",
@@ -205,9 +205,9 @@
       "date": "",
       "place": "珠海 海滨公园",
       "note": "故事的起点，一家人在一起。",
-      "cover": "photos/2011/family-2011.inline.jpg",
+      "cover": "photos/2011/inline-2011.jpg",
       "photos": [
-        "photos/2011/family-2011.inline.jpg"
+        "photos/2011/inline-2011.jpg"
       ],
       "datetime": "2011-02-03 11:10:00",
       "type": "annual",
@@ -226,9 +226,9 @@
       "datetime": "2008-01-01 00:00:00",
       "place": "",
       "note": "一生相亲相爱，团结扶持，无论顺境逆境，都不松开彼此的手。",
-      "cover": "photos/2008/promise-2008.inline.jpg",
+      "cover": "photos/2008/promise-2008.jpg",
       "photos": [
-        "photos/2008/promise-2008.inline.jpg"
+        "photos/2008/promise-2008.jpg"
       ],
       "captions": [
         "一生相亲相爱，团结扶持，无论顺境逆境，都不松开彼此的手。"
