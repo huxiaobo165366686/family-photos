@@ -139,3 +139,11 @@ img{display:block;width:100%}
 /* 照片之后的此刻 */
 .now-bar{max-width:1280px;margin:6px auto 0;padding:14px 5vw;display:flex;align-items:center;justify-content:center;gap:12px;border-top:1px solid var(--line);color:var(--ink-2);font-size:12px}
 .now-bar .mono{color:var(--seal);font-size:14px}
+
+/* 家人寄语 */
+.vow{max-width:1280px;margin:0 auto;padding:56px 5vw 70px;border-top:1px solid var(--line);background:linear-gradient(180deg,var(--bg),var(--bg-2,#f0ece2))}
+.vow-in{max-width:720px;margin:0 auto;text-align:center}
+.vow-mark{color:var(--seal);font-size:15px;letter-spacing:.3em}
+.vow-in p{font-family:var(--serif);font-size:15px;line-height:2.05;color:var(--ink);letter-spacing:.04em;margin:24px 0 0;text-align:justify;text-justify:inter-ideograph}
+.vow-in p:first-of-type{margin-top:26px}
+@media(max-width:700px){.vow{padding:44px 6vw 56px}.vow-in p{font-size:14px;line-height:1.95}}
