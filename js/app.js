@@ -57,8 +57,8 @@
             (a.place?'<span class="cap-place">'+esc(a.place)+'</span>':'')+'</div>'+
           (ages?'<div class="cap-ages">'+ages+'</div>':'')+
           '<div class="cap-fields">'+
-            '<input class="cap-in" data-id="'+esc(a.id||a.year)+'" data-i="0" type="text" value="'+esc(caps[0]||'')+'" placeholder="这张照片说明（可不填）" />'+
-            '<textarea class="yn-in" data-id="'+esc(a.id||a.year)+'" placeholder="这一年的备注（可不填）">'+esc(a.note||'')+'</textarea>'+
+            '<input class="cap-in'+((caps[0]||'')?' filled':'')+'" data-id="'+esc(a.id||a.year)+'" data-i="0" type="text" value="'+esc(caps[0]||'')+'" placeholder="这张照片说明（可不填）" />'+
+            '<textarea class="yn-in'+((a.note||'')?' filled':'')+'" data-id="'+esc(a.id||a.year)+'" placeholder="这一年的备注（可不填）">'+esc(a.note||'')+'</textarea>'+
           '</div><span class="field-state"></span>'+
         '</div></article>';
     }).join('');
@@ -87,9 +87,15 @@
     });
   }
   function setState(inp,text,err){var s=inp.closest('.cap').querySelector('.field-state');if(!s)return;s.textContent=text||'';s.className='field-state'+(err?' err':'');if(text&&!err)setTimeout(function(){s.textContent=''},1800)}
-  function bindAutoSave(inp,saver){var orig=inp.value,timer=null;
-    function commit(){clearTimeout(timer);var v=inp.value.trim();if(v===orig)return;setState(inp,'保存中…');saver(v).then(function(){orig=v;setState(inp,'已保存 ✓')}).catch(function(e){setState(inp,'失败：'+e.message,true)})}
-    inp.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(commit,900)});inp.addEventListener('blur',commit);
+  function fitArea(inp){if(inp.tagName==='TEXTAREA'&&inp.classList.contains('filled')){inp.style.height='auto';inp.style.height=inp.scrollHeight+'px'}}
+  function bindAutoSave(inp,saver){var orig=inp.value,timer=null;fitArea(inp);
+    function commit(){clearTimeout(timer);var v=inp.value.trim();if(v===orig)return;setState(inp,'保存中…');saver(v).then(function(){
+      orig=v;setState(inp,'已保存 ✓');
+      if(v)inp.classList.add('filled');else inp.classList.remove('filled');
+      fitArea(inp);
+    }).catch(function(e){setState(inp,'失败：'+e.message,true)})}
+    inp.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(commit,900);if(inp.tagName==='TEXTAREA'&&inp.classList.contains('filled')){inp.style.height='auto';inp.style.height=inp.scrollHeight+'px'}});
+    inp.addEventListener('blur',commit);
   }
 
   function open(i){if(!state.flat.length)return;state.index=i;document.getElementById('lightbox').classList.add('open');document.body.style.overflow='hidden';show()}
