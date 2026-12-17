@@ -57,20 +57,20 @@
             (a.place?'<span class="cap-place">'+esc(a.place)+'</span>':'')+'</div>'+
           (ages?'<div class="cap-ages">'+ages+'</div>':'')+
           '<div class="cap-fields">'+
-            '<input class="cap-in'+((caps[0]||'')?' filled':'')+'" data-id="'+esc(a.id||a.year)+'" data-i="0" type="text" value="'+esc(caps[0]||'')+'" placeholder="这张照片说明（可不填）" />'+
-            '<textarea class="yn-in'+((a.note||'')?' filled':'')+'" data-id="'+esc(a.id||a.year)+'" placeholder="这一年的备注（可不填）">'+esc(a.note||'')+'</textarea>'+
+            '<input class="cap-in'+((a.note||caps[0])?' filled':'')+'" data-id="'+esc(a.id||a.year)+'" data-i="0" type="text" value="'+esc(a.note||caps[0]||'')+'" placeholder="写点说明（可不填）" />'+
           '</div><span class="field-state"></span>'+
         '</div></article>';
     }).join('');
     state.flat=flat;
     Array.prototype.forEach.call(document.querySelectorAll('.photo'),function(el){el.addEventListener('click',function(){open(parseInt(el.dataset.index,10))})});
     Array.prototype.forEach.call(document.querySelectorAll('.cap-in'),function(inp){bindAutoSave(inp,function(v){
-      var shot=inp,id=inp.dataset.id,i=parseInt(inp.dataset.i,10);
-      return writeAlbum(id,'更新照片说明',function(a){if(!a.captions)a.captions=[];while(a.captions.length<=i)a.captions.push('');a.captions[i]=v}).then(function(){sync(id,function(a){if(!a.captions)a.captions=[];a.captions[i]=v})});
-    })});
-    Array.prototype.forEach.call(document.querySelectorAll('.yn-in'),function(inp){bindAutoSave(inp,function(v){
-      var id=inp.dataset.id;
-      return writeAlbum(id,'更新年度备注',function(a){a.note=v}).then(function(){sync(id,function(a){a.note=v})});
+      var id=inp.dataset.id,i=parseInt(inp.dataset.i,10);
+      return writeAlbum(id,'更新照片说明',function(a){
+        a.note=v;
+        if(!a.captions)a.captions=[];
+        while(a.captions.length<=i)a.captions.push('');
+        a.captions[i]=v;
+      }).then(function(){sync(id,function(a){a.note=v;if(!a.captions)a.captions=[];while(a.captions.length<=i)a.captions.push('');a.captions[i]=v})});
     })});
   }
   function sync(id,fn){state.data.albums.forEach(function(a){if(String(a.id||a.year)===String(id))fn(a)})}
