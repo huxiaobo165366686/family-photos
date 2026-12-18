@@ -2,7 +2,7 @@
 (function(){
   'use strict';
   var TOKEN_KEY='family_album_token', API='https://api.github.com';
-  var state={data:null,flat:[],index:0,filter:'all',person:'',tag:'',growIdx:0,growTimer:null,growMode:'play'};
+  var state={data:null,flat:[],index:0,filter:'all',person:'',tag:'',growIdx:0,growTimer:null,growMode:'play',messages:[]};
   function $(s){return document.querySelector(s)}
   function esc(s){return String(s==null?'':s).replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
   function pad(n){return n<10?'0'+n:''+n}
@@ -145,12 +145,81 @@
   function show(){var it=state.flat[state.index];document.getElementById('lbImg').src=it.src;document.getElementById('lbYear').textContent=it.year;document.getElementById('lbText').textContent=it.text;document.getElementById('lbCount').textContent=(state.index+1)+' / '+state.flat.length}
   function step(d){state.index=(state.index+d+state.flat.length)%state.flat.length;show()}
 
+  /* ========== 留言板：只追加，不覆盖 ========== */
+  function fmtNow(){var d=new Date();return d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())}
+  function renderBoard(){
+    var list=document.getElementById('boardList');if(!list)return;
+    var msgs=state.messages.slice().sort(function(a,b){return String(b.date||'').localeCompare(String(a.date||''))});
+    if(!msgs.length){list.innerHTML='<p style="font-size:12px;color:var(--ink-3)">还没有留言。写下第一条吧。</p>';return}
+    list.innerHTML=msgs.map(function(m){
+      var photo='';
+      if(m.level==='photo'&&m.photo){
+        photo='<div class="m-photo" data-src="'+esc(m.photo)+'">📷 '+esc(m.photoLabel||'一张照片')+' · 点击查看</div>';
+      }
+      return '<div class="msg-item">'+
+        '<div class="m-meta"><b>'+esc(m.author||'家人')+'</b> · '+esc(m.date||'')+
+          '<span class="m-tag">'+(m.level==='photo'?'照片':'相册')+'</span></div>'+
+        photo+
+        '<div class="m-text">'+esc(m.text||'')+'</div></div>';
+    }).join('');
+    Array.prototype.forEach.call(list.querySelectorAll('.m-photo'),function(el){el.addEventListener('click',function(){
+      var src=el.dataset.src;
+      var idx=-1;state.flat.forEach(function(it,i){if(it.src===src)idx=i});
+      if(idx>=0)open(idx);
+    })});
+  }
+  function addMessage(level,photoIdx,authorId,textId,stateId){
+    var author=$(authorId).value.trim(),text=$(textId).value.trim(),st=$(stateId);
+    if(!text){st.textContent='写点内容再提交';st.className='field-state err';return}
+    if(!token()){var t=window.prompt('写留言需要 GitHub 令牌，请输入：');if(t)localStorage.setItem(TOKEN_KEY,t.trim());else{st.textContent='未设置令牌';st.className='field-state err';return}}
+    st.textContent='保存中…';st.className='field-state';
+    var entry={id:'m'+Date.now(),level:level,author:author||'家人',date:fmtNow(),text:text};
+    if(level==='photo'&&photoIdx!=null&&state.flat[photoIdx]){
+      entry.photo=state.flat[photoIdx].src;entry.photoLabel=state.flat[photoIdx].year+' 年的照片';
+    }
+    writeMessages(entry).then(function(){
+      state.messages.push(entry);renderBoard();
+      $(textId).value='';st.textContent='已保存 ✓';st.className='field-state';
+      setTimeout(function(){st.textContent=''},2000);
+      if(level==='photo')document.getElementById('lbMsgForm').style.display='none';
+    }).catch(function(e){st.textContent='失败：'+e.message;st.className='field-state err'});
+  }
+  function writeMessages(entry){
+    return ghApi(repoBase()+'/contents/data/messages.json?ref='+(cfg().branch||'main')).then(function(f){
+      var d=JSON.parse(decodeURIComponent(escape(atob(f.content.replace(/\s/g,'')))));
+      if(!d.messages)d.messages=[];
+      d.messages.push(entry); // 只追加，不改旧的
+      return ghApi(repoBase()+'/contents/data/messages.json',{method:'PUT',body:{
+        message:'追加留言：'+(entry.author||'家人'),content:b64(JSON.stringify(d,null,2)),sha:f.sha,branch:cfg().branch||'main'
+      }});
+    });
+  }
+  /* 回看提示：每年随机翻一张老照片 */
+  function initReviewTip(){
+    var box=document.getElementById('reviewTip');if(!box||!state.flat.length)return;
+    var d=new Date(),key='review_'+d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate());
+    var cached=localStorage.getItem(key);
+    var old=state.flat.filter(function(it){return /^20(0|1)\d/.test(String(it.year))});
+    if(!old.length)old=state.flat.slice(0,Math.max(0,state.flat.length-2));
+    if(!old.length)return;
+    var pick=cached!=null?(+cached%old.length):Math.floor(Math.random()*old.length);
+    if(cached==null)localStorage.setItem(key,String(pick));
+    var it=old[pick];
+    document.getElementById('rtImg').src=it.src;
+    document.getElementById('rtText').textContent='翻到 '+it.year+' 年的一张老照片。现在的你，看到它想到什么？写一句吧。';
+    box.style.display='';
+    document.getElementById('rtGo').onclick=function(){box.style.display='none';open(state.flat.indexOf(it));document.getElementById('photoMsgBtn').click()};
+  }
+
   document.addEventListener('DOMContentLoaded',function(){
     nowClock();
     Array.prototype.forEach.call(document.querySelectorAll('.f'),function(b){b.addEventListener('click',function(){
       Array.prototype.forEach.call(document.querySelectorAll('.f'),function(x){x.classList.remove('active')});b.classList.add('active');state.filter=b.dataset.f;render();
     })});
-    fetch('data/albums.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(d){state.data=d;render();initGrow()}).catch(function(e){document.getElementById('gallery').innerHTML='<p style="text-align:center;padding:60px">加载失败：'+e.message+'</p>'});
+    Promise.all([
+      fetch('data/albums.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}),
+      fetch('data/messages.json?t='+Date.now()).then(function(r){return r.ok?r.json():{messages:[]}})
+    ]).then(function(res){state.data=res[0];state.messages=(res[1].messages||[]);render();initGrow();renderBoard();initReviewTip()}).catch(function(e){document.getElementById('gallery').innerHTML='<p style="text-align:center;padding:60px">加载失败：'+e.message+'</p>'});
     document.getElementById('personFilter').addEventListener('change',function(){state.person=this.value;render()});
     document.getElementById('tagFilter').addEventListener('change',function(){state.tag=this.value;render()});
     document.getElementById('playBtn').addEventListener('click',togglePlay);
@@ -160,6 +229,15 @@
     document.getElementById('deleteBtn').addEventListener('click',doDelete);
     document.getElementById('edCancel').addEventListener('click',function(){document.getElementById('editModal').classList.remove('open')});
     document.getElementById('edSave').addEventListener('click',saveEdit);
+    // 留言板
+    document.getElementById('msgDate').value=fmtNow();
+    document.getElementById('msgAdd').addEventListener('click',function(){addMessage('album',null,'#msgAuthor','#msgText','#msgState')});
+    document.getElementById('photoMsgBtn').addEventListener('click',function(){
+      var f=document.getElementById('lbMsgForm');f.style.display=f.style.display==='none'?'block':'none';
+      if(f.style.display==='block')document.getElementById('lbMsgAuthor').focus();
+    });
+    document.getElementById('lbMsgCancel').addEventListener('click',function(){document.getElementById('lbMsgForm').style.display='none'});
+    document.getElementById('lbMsgAdd').addEventListener('click',function(){addMessage('photo',state.index,'#lbMsgAuthor','#lbMsgText','#lbMsgState')});
     document.getElementById('lbClose').addEventListener('click',close);
     document.getElementById('lbPrev').addEventListener('click',function(){step(-1)});
     document.getElementById('lbNext').addEventListener('click',function(){step(1)});
