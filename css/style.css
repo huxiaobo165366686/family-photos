@@ -163,3 +163,8 @@ img{display:block;width:100%}
 .divider{height:1px;width:100%;margin:14px 0 4px;background:var(--line)}
 
 .divider-vow{margin-top:-12px}
+
+/* 令牌实时诊断 */
+.token-check{margin-top:10px;padding:9px 12px;border-radius:4px;font-size:12px;line-height:1.6;background:#f4f4f5;color:var(--ink-2)}
+.token-check.ok{background:#eef7f0;color:#2f7a45;border:1px solid #cfe6d6}
+.token-check.err{background:#fdf0ee;color:#a4402f;border:1px solid #f0d3ce}
