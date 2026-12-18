@@ -70,11 +70,17 @@
       <h2><em>1</em> 上传密钥 <span class="step-note">只保存在本机浏览器</span></h2>
       <label for="token">GitHub 访问令牌（Access Token）</label>
       <input type="password" id="token" placeholder="粘贴 GitHub Access Token" autocomplete="off" />
+      <div id="tokenCheck" class="token-check" style="display:none"></div>
       <p class="hint">
-        这是你的「上传钥匙」。首次使用请到
-        <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Settings → Developer settings → Personal access tokens</a>
-        生成一个 <strong>Fine-grained token</strong>，仅授权本仓库的 <code>Contents: read and write</code> 权限。<br />
-        令牌只存在你自己的浏览器里，不会上传到任何服务器。
+        这是你的「上传钥匙」。粘贴后上方会<b>立刻检测</b>能否使用。<br />
+        首次使用请点这里生成：
+        <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">新建令牌 →</a>
+        <br />生成时<b>三项必须选对</b>：<br />
+        ① <code>Resource owner</code> 选 <b>huxiaobo165366686</b><br />
+        ② <code>Repository access</code> 选 <b>Only select repositories</b> → 勾选 <b>family-photos</b><br />
+        ③ <code> Permissions</code> → <code>Contents</code> 选 <b>Read and write</b><br />
+        ④ <code>Expiration</code> 设长一点（如 1 年），别用默认的 7 天<br />
+        生成后复制那串 <code>github_pat_...</code> 粘到上面。令牌只存在本机浏览器。
       </p>
       <label class="back" style="margin:14px 0 0;cursor:pointer" id="rememberWrap">
         <input type="checkbox" id="remember" checked style="width:auto;margin-right:6px" /> 记住这台设备（下次免输入）
