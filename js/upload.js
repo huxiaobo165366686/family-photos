@@ -203,8 +203,41 @@
     });
   }
 
+  // ===== 令牌实时诊断 =====
+  function checkToken(){
+    var box=document.getElementById('tokenCheck');
+    var t=$('token').value.trim();
+    if(!box)return;
+    if(!t){box.style.display='none';return}
+    box.style.display='block';box.className='token-check';box.textContent='正在验证令牌…';
+    // 1) 验证身份
+    api('/user',{headers:{'Authorization':'Bearer '+t}}).then(function(u){
+      var who=u.login||'?';
+      // 2) 验证仓库写权限：实际读一下 albums.json
+      return api(repoPath()+'/contents/data/albums.json?ref='+(CFG.branch||'main'),{headers:{'Authorization':'Bearer '+t}})
+        .then(function(){return {who:who,ok:true}});
+    }).then(function(r){
+      box.className='token-check ok';
+      box.innerHTML='✓ 令牌有效（'+escHtml(r.who)+'），有写入权限，可以上传。';
+    }).catch(function(e){
+      var m=String(e.message||'');
+      var msg2;
+      if(/^401/.test(m))msg2='✗ 令牌无效或已过期。请重新生成后粘贴。';
+      else if(/^403/.test(m))msg2='✗ 令牌没有这个仓库的权限。生成时要勾选本仓库（huxiaobo165366686/family-photos）并给 Contents: Read and write。';
+      else if(/^404/.test(m))msg2='✗ 找不到仓库，或令牌未授权给 family-photos。检查令牌的 Repository access 是否选了本仓库。';
+      else msg2='✗ 无法连接 GitHub（'+m+'）。如果在国内网络，需要能访问 GitHub 的网络环境。';
+      box.className='token-check err';box.textContent=msg2;
+    });
+  }
+  function escHtml(s){return String(s).replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
   // ===== 事件 =====
   document.addEventListener('DOMContentLoaded', function () {
+    // 令牌变化即诊断（输入停止 0.6 秒后）
+    var tTimer=null;
+    $('token').addEventListener('input',function(){clearTimeout(tTimer);tTimer=setTimeout(checkToken,600)});
+    $('token').addEventListener('blur',checkToken);
+    if($('token').value.trim())setTimeout(checkToken,300);
     // 类型切换
     Array.prototype.forEach.call(document.querySelectorAll('.type'), function (t) {
       t.addEventListener('click', function () {
