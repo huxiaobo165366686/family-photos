@@ -4,21 +4,6 @@
   "subtitle": "时间向前，我们在一张张照片里慢慢长大",
   "albums": [
     {
-      "id": "y2096-mxsgq913",
-      "type": "annual",
-      "tag": "除夕",
-      "year": 2096,
-      "title": "上传诊断-可删",
-      "datetime": "",
-      "place": "",
-      "note": "",
-      "cover": "photos/2096/family-2096-1.jpg",
-      "photos": [
-        "photos/2096/family-2096-1.png"
-      ],
-      "captions": []
-    },
-    {
       "id": "e2026-award-1797477159118",
       "type": "event",
       "tag": "荣誉",
