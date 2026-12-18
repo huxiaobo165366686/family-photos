@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>我们的时间</title>
   <meta name="description" content="一年一张全家福，和一些值得记下的日子。" />
-  <link rel="stylesheet" href="css/style.css?v=1797527177" />
+  <link rel="stylesheet" href="css/style.css?v=1797594437" />
   <style>
     body{
       background-color:#fafbfc !important;
@@ -86,6 +86,33 @@
 
   <main id="gallery"></main>
 
+  <!-- 回看提示 -->
+  <section class="review-tip" id="reviewTip" style="display:none">
+    <div class="rt-in">
+      <div class="rt-photo"><img id="rtImg" src="" alt="" /></div>
+      <div class="rt-body">
+        <div class="rt-k">回看提示 · 每年的今天</div>
+        <div class="rt-text" id="rtText"></div>
+        <button type="button" id="rtGo">写一句现在的感想 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 留言板 -->
+  <section class="board-sec" id="boardSec">
+    <div class="board-head"><h2>留言板</h2><p>只追加，不覆盖。想到就写，留下当时的心情。</p></div>
+    <div class="board-form">
+      <div class="bf-row">
+        <input type="text" id="msgAuthor" placeholder="署名（谁写的）" />
+        <input type="text" id="msgDate" placeholder="日期" readonly />
+      </div>
+      <textarea id="msgText" placeholder="写点什么…可以是对某张照片的感想，也可以是这一年的一段回顾。"></textarea>
+      <button type="button" id="msgAdd">写下这条留言</button>
+      <span class="field-state" id="msgState"></span>
+    </div>
+    <div class="board-list" id="boardList"></div>
+  </section>
+
   <div class="now-bar">
     <span>此刻</span>
     <span class="mono" id="nowClock">----.--.-- --:--:--</span>
@@ -101,8 +128,16 @@
     <div class="lb-cap"><span id="lbYear"></span><span id="lbText"></span><span class="mono" id="lbCount"></span></div>
     <div class="lb-tools">
       <button id="speakBtn" type="button">🔊 读说明</button>
+      <button id="photoMsgBtn" type="button">💬 给这张写留言</button>
       <button id="editBtn" type="button">✎ 编辑</button>
       <button id="deleteBtn" type="button">✕ 删除</button>
+    </div>
+    <div class="lb-msgform" id="lbMsgForm" style="display:none">
+      <input type="text" id="lbMsgAuthor" placeholder="署名" />
+      <textarea id="lbMsgText" placeholder="此刻看到这张照片，想到什么…"></textarea>
+      <button type="button" id="lbMsgAdd">写下留言</button>
+      <button type="button" id="lbMsgCancel">取消</button>
+      <span class="field-state" id="lbMsgState"></span>
     </div>
   </div>
 
@@ -121,6 +156,6 @@
       </div>
     </div>
   </div>
-  <script src="js/app.js?v=1797527177"></script>
+  <script src="js/app.js?v=1797594437"></script>
 </body>
 </html>
