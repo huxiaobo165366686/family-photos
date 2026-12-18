@@ -6,7 +6,7 @@
   function $(s){return document.querySelector(s)}
   function esc(s){return String(s==null?'':s).replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
   function pad(n){return n<10?'0'+n:''+n}
-  function cfg(){return window.SITE_CONFIG||{}}
+  function cfg(){var c=window.SITE_CONFIG||{};return (c.owner&&c.owner!=='YOUR_GITHUB_USERNAME')?c:{owner:'huxiaobo165366686',repo:'family-photos',branch:'main'}}
   function nowClock(){
     var els=[document.getElementById('spClock'),document.getElementById('nowClock')].filter(Boolean);
     if(!els.length)return;
